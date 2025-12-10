@@ -1,0 +1,24 @@
+{
+  "name": "portfolio-vanilla-ts-starter",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@motionone/dom": "^10.16.4",
+    "@pixi/filter-glow": "^5.2.1",
+    "embla-carousel": "^8.1.6",
+    "konva": "^10.0.12",
+    "mapachito": "^1.0.2",
+    "pixi.js": "^8.14.3"
+  },
+  "devDependencies": {
+    "@types/node": "^24.9.2",
+    "typescript": "^5.5.4",
+    "vite": "^5.4.0"
+  }
+}
