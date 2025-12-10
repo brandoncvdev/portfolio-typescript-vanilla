@@ -1,0 +1,12 @@
+:root {
+  --bg: #000000;
+  --surface: #11172a;
+  --surface-hover: #1b2440;
+  --text: #fdfdfd;
+  --muted: #94a3b8;
+  --primary: #6c63ff;
+  --accent: #00d4a6;
+  --ring: rgba(108, 99, 255, .45);
+  --radius: 1rem;
+  --transition: 0.25s ease;
+}

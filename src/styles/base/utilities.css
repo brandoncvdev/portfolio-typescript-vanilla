@@ -1,0 +1,9 @@
+
+.row { display: flex; flex-direction: row; }
+.col { display: flex; flex-direction: column; }
+.center-col-h { justify-self: center; align-items: center; }
+.align-bottom { align-items: end; }
+.w-full { width: 100%; }
+.text-center { text-align: center; }
+.mt-10 { margin-top: 10px; }
+.relative { position: relative; }
