@@ -1,0 +1,18 @@
+@keyframes buzzX {
+  0%, 100% { transform: translateX(0) rotate(0); }
+  10% { transform: translateX(3px) rotate(1.2deg); }
+  20% { transform: translateX(-3px) rotate(-1.2deg); }
+  50% { transform: translateX(0) rotate(0); }
+}
+
+@keyframes floatY {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(var(--float-amp, -6px)); }
+}
+
+@keyframes toastIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes toastOut {
+  to { opacity: 0; transform: translateY(20px); }
+}
