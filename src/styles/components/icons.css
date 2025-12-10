@@ -1,0 +1,13 @@
+.icon-home { width: 40px; height: 40px; }
+.icon-wrapper {
+  display: inline-block;
+  will-change: transform;
+  animation: buzzX var(--buzz-duration, 15s) ease-in-out infinite;
+  animation-delay: var(--buzz-delay, 0s);
+}
+.icon-wrapper img {
+  will-change: transform;
+  animation: floatY var(--float-duration, 18s) ease-in-out infinite;
+  animation-delay: var(--float-delay, 0s);
+  transform-origin: center;
+}

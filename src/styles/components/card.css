@@ -1,0 +1,31 @@
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(260px, 3fr));
+  gap: 1.2rem;
+  padding: 1rem 0;
+}
+
+.card {
+  position: relative;
+  background: radial-gradient(125% 125% at 50% 10%, #0b1224 30%, #000000 90%);
+  border: 1px solid color-mix(in srgb, var(--primary) 20%, #1e293b);
+  border-radius: var(--radius);
+  padding: 1.2rem;
+  transition: transform var(--transition), box-shadow var(--transition);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--primary) 40%, #334155);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--primary) 20%, transparent);
+}
+
+.card h3 {
+  font-size: 1.1rem;
+  margin-bottom: .4rem;
+}

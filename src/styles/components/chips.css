@@ -1,0 +1,7 @@
+.chip {
+  border: 1px solid #263450;
+  padding: .35rem .6rem;
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: .75rem;
+}
