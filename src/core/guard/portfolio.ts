@@ -7,7 +7,7 @@ export class PortfolioGuard {
     const valid = await authService.validateUserToken();
 
     if (!valid) {
-      // googleAuthService.redirectToGoogle();
+      googleAuthService.redirectToGoogle();
       return false;
     }
 

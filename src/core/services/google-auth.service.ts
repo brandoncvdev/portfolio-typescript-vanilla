@@ -16,7 +16,6 @@ export class GoogleAuthService {
   }
 
   redirectToGoogle() {
-    // window.location.href = "https://api.mapachedev.com/auth/google";
     window.location.href = `${env
       .API_BASE_URL}/auth/google`;
   }
