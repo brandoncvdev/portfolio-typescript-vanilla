@@ -10,7 +10,7 @@ export const aboutHTML = `
 
     <p>
       A lo largo de más de cinco años he trabajado en proyectos reales utilizados por equipos internos y grupos de usuarios en entornos productivos y pilotos controlados.
-      Desde aplicaciones bancarias con animaciones reactivas en Angular hasta plataformas SaaS multi-tenant con sincronización offline y despliegues Docker sobre VPS.
+      Desde pilotos bancarios con animaciones reactivas en Angular hasta plataformas SaaS multi-tenant con sincronización offline y despliegues Docker sobre VPS.
     </p>
 
     <p>

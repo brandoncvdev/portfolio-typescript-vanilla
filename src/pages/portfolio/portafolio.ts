@@ -13,12 +13,19 @@ import { skillsHTML } from './html/skills';
 import { IconEffects } from './effects/icons';
 import { ProjectsManager } from './projects/projects';
 import { PortfolioNav } from '../../core/portfolio-nav';
+import { trackService } from "../../core/services/track.service";
 
 export class PortfolioComponent extends Component {
   private embla = new EmblaSetup();
   private skills = new SkillsManager();
   private icons = new IconEffects();
   private projectManager = new ProjectsManager();
+  private navItems = [
+    { path: 'about', title: 'Sobre mí', logo: 'icons/about.svg' },
+    { path: 'skills', title: 'Habilidades', logo: 'icons/skills.svg' },
+    { path: 'home', title: 'Inicio', logo: 'icons/home.svg' },
+    { path: 'projects', title: 'Proyectos', logo: 'icons/projects.svg' },
+  ];
 
   render() {
       this.setHTML(`
@@ -38,32 +45,47 @@ export class PortfolioComponent extends Component {
     }
 
   onMount() {
-    // 1) Embla
-    this.embla.init('portfolio-viewport', (i) => this.animateSlide(i));
+    let lastSection = -1;
 
-    // ready
-    this.embla.instance?.on('init', () => {
-      this.embla.instance!.scrollTo(2, false);
+    this.embla.init('portfolio-viewport', (i) => {
+      if (i === lastSection) return;
+      lastSection = i;
 
-      // 2) Skills
-      this.skills.init('skills-orbital', this.embla.instance!);
+      trackService.track('section_view', {
+        category: 'portfolio',
+        section: this.getSectionByIndex(i),
+        index: i,
+        source: 'embla_scroll'
+      });
 
-      // 3) Nav
-      const navEl = this.el.querySelector('#portfolio-nav') as HTMLElement;
-      const navPortf = new PortfolioNav(navEl, this.embla.instance as any, [
-        { path: 'about', title: 'Sobre mí', logo: './src/assets/icons/about.svg' },
-        { path: 'skills', title: 'Habilidades', logo: './src/assets/icons/skills.svg' },
-        { path: 'home', title: 'Inicio', logo: './src/assets/icons/home.svg' },
-        { path: 'projects', title: 'Proyectos', logo: './src/assets/icons/projects.svg' },
-      ]);
-      navPortf.setDefaultActive(1);
+      this.animateSlide(i);
     });
 
-    // 4) Icon effects
+    this.embla.instance?.on('init', () => {
+      const initialIndex = 2;
+      trackService.track('section_view', {
+        category: 'portfolio',
+        screen: 'portfolio',
+        section: this.getSectionByIndex(initialIndex),
+        index: initialIndex,
+        source: 'initial_load'
+      });
+
+      this.embla.instance!.scrollTo(initialIndex, false);
+
+      this.skills.init('skills-orbital', this.embla.instance!);
+
+      const navEl = this.el.querySelector('#portfolio-nav') as HTMLElement;
+      const navPortf = new PortfolioNav(
+        navEl,
+        this.embla.instance as any,
+        this.navItems
+      );
+      navPortf.setDefaultActive(initialIndex);
+    });
+
     this.icons.initLayeredIcons();
     this.icons.initIconInteractions();
-
-    // 5) Projects modal
     this.projectManager.init();
   }
 
@@ -71,8 +93,8 @@ export class PortfolioComponent extends Component {
     const slides = this.embla.instance?.slideNodes?.();
 
     if (index === 1) { 
-    this.skills.openBubble("frontend");
-  }
+      this.skills.openBubble("frontend");
+    }
 
     const current = slides?.[index];
     if (!current || !current.isConnected) return;
@@ -85,5 +107,9 @@ export class PortfolioComponent extends Component {
       { opacity: [0, 1], transform: ['translateY(8px)', 'translateY(0px)'] },
       { duration: 0.4, delay: stagger(0.05) }
     );
+  }
+
+  private getSectionByIndex(index: number) {
+    return this.navItems[index]?.path ?? 'unknown';
   }
 }

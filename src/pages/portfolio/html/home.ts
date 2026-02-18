@@ -1,9 +1,9 @@
 export const homeHTML = `
 <section class="slide" id="home" aria-label="Inicio">
   <div class="center-page-content">
-    <img class="me-image" src="./src/assets/yoo.jpg" alt="Foto de Brandon" />
+    <img class="me-image" src="yoo.jpg" alt="Foto de Brandon" />
     
-    <div class="w-full text-center">
+    <div class="w-full text-center intro-text">
       <h1>
         Hola, soy Brandon 👋<br>
       </h1>
@@ -25,14 +25,14 @@ export const homeHTML = `
     <div class="row mt-10">
       <a id="cv"
         data-tip="Descargar CV"
-        href="assets/docs/Brandon_castillo_Angular.pdf"
+        href="curriculum_2025.pdf"
         download="cv.pdf"
         class="btn-transparent"
         data-label="Descargar CV"
         data-toast="Descargando CV..."
         data-type="link">
         <span class="icon-wrapper">
-          <img class="icon-home" src="./src/assets/icons/file-solid-full.svg" alt="CV" />
+          <img class="icon-home" src="icons/file-solid-full.svg" alt="CV" />
         </span>
       </a>
 
@@ -43,7 +43,7 @@ export const homeHTML = `
         data-toast="Redirigiendo a GitHub..."
         data-type="link">
         <span class="icon-wrapper">
-          <img class="icon-home" src="./src/assets/icons/github.svg" alt="GitHub" />
+          <img class="icon-home" src="icons/github.svg" alt="GitHub" />
         </span>
       </button>
 
@@ -54,7 +54,7 @@ export const homeHTML = `
         data-toast="Redirigiendo a LinkedIn..."
         data-type="link">
         <span class="icon-wrapper">
-          <img class="icon-home" src="./src/assets/icons/linkedin.png" alt="LinkedIn" />
+          <img class="icon-home" src="icons/linkedin.png" alt="LinkedIn" />
         </span>
       </button>
 
@@ -65,7 +65,7 @@ export const homeHTML = `
         data-toast="Abriendo correo..."
         data-type="email">
         <span class="icon-wrapper">
-          <img class="icon-home" src="./src/assets/icons/message_purple.png" alt="Correo" />
+          <img class="icon-home" src="icons/message_purple.png" alt="Correo" />
         </span>
       </a>
 
@@ -76,7 +76,7 @@ export const homeHTML = `
         data-toast="Correo copiado ✅"
         data-type="copy">
         <span class="icon-wrapper">
-          <img class="icon-home" src="./src/assets/icons/open-email.png" alt="Copiar correo" />
+          <img class="icon-home" src="icons/open-email.png" alt="Copiar correo" />
         </span>
       </button>
     </div>
