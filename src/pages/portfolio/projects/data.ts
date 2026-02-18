@@ -30,22 +30,19 @@ export const projects = [
     ],
     results: [
       'Soporte real multi-tenant con aislamiento seguro por RLS',
-      'Aplicación móvil operativa sin conexión (offline-first real)',
+      'Aplicación móvil operativa sin conexión (offline-first)',
       'Impresión profesional de tickets vía Bluetooth',
       'Cargas 40% más rápidas con caching y SQL optimizado',
       'Reducción del tiempo de operación del negocio gracias a flujos optimizados',
     ],
     media: [
-      './src/assets/projects/mini-tienda/1.jpg',
-      './src/assets/projects/mini-tienda/2.jpg',
-      './src/assets/projects/mini-tienda/3.jpg',
-      './src/assets/projects/mini-tienda/4.jpg',
-      './src/assets/projects/mini-tienda/5.jpg',
-      './src/assets/projects/mini-tienda/6.jpg',
-      './src/assets/projects/mini-tienda/7.jpg',
-      './src/assets/projects/mini-tienda/8.jpg',
-      './src/assets/projects/mini-tienda/9.jpg',
-      './src/assets/projects/mini-tienda/10.jpg',
+      'projects/mini-tienda/1.jpg',
+      'projects/mini-tienda/2.jpg',
+      'projects/mini-tienda/3.jpg',
+      'projects/mini-tienda/4.jpg',
+      'projects/mini-tienda/5.jpg',
+      'projects/mini-tienda/6.jpg',
+      'projects/mini-tienda/7.jpg',
     ],
     links: {
       // live: 'https://inventariou.mapachedev.com',
@@ -79,12 +76,12 @@ export const projects = [
       'Base lista para logging, gráficas históricas y exportación',
     ],
     media: [
-      './src/assets/projects/obd-2/1.jpg',
-      './src/assets/projects/obd-2/2.jpg',
-      './src/assets/projects/obd-2/3.jpg',
-      './src/assets/projects/obd-2/4.jpg',
-      './src/assets/projects/obd-2/5.jpg',
-      './src/assets/projects/obd-2/6.jpg',
+      'projects/obd-2/1.jpg',
+      'projects/obd-2/2.jpg',
+      'projects/obd-2/3.jpg',
+      'projects/obd-2/4.jpg',
+      'projects/obd-2/5.jpg',
+      'projects/obd-2/6.jpg',
     ],
     links: { live: '', repo: '' },
     status: 'MVP funcional',
@@ -148,11 +145,61 @@ export const projects = [
       'Reducción del tiempo de desarrollo de nuevas pantallas',
     ],
     media: [
-      './src/assets/projects/xerpa/1.jpg',
-      './src/assets/projects/xerpa/2.jpg',
-      './src/assets/projects/xerpa/3.jpg',
+      'projects/xerpa/1.jpg',
+      'projects/xerpa/2.jpg',
+      'projects/xerpa/3.jpg',
     ],
     links: { live: 'https://www.linkedin.com/company/getxerpa/posts/?feedView=all', repo: 'https://www.linkedin.com/company/getxerpa/posts/?feedView=all' },
     status: 'Proyecto implementado',
   },
+
+  {
+  name: 'Analytics & Observability System',
+  tagline: 'Sistema de tracking propio orientado a observabilidad y mejora del producto',
+  stack: [
+    'TypeScript',
+    'Go',
+    'PostgreSQL',
+    'SQL Aggregations',
+    'Rate Limiting',
+    'Security Tokens',
+    'Bot Detection',
+    'SPA Instrumentation'
+  ],
+  role: 'Fullstack / System Designer',
+  desc: `
+    Sistema de tracking y analítica desarrollado completamente desde cero,
+    diseñado para medir uso real del producto sin depender de servicios externos
+    ni recolectar información personal del usuario.
+  `,
+  context: `
+    Muchos proyectos incorporan analytics como una capa externa enfocada
+    en marketing. En este caso, el objetivo fue distinto: construir un sistema
+    de observabilidad técnica que permita entender cómo se usan realmente
+    las funcionalidades y flujos de una aplicación SPA o SaaS.
+  `,
+  solution: [
+    'Modelo de eventos normalizado (screen_view, section_view, click, open)',
+    'Contexto estructurado por evento: pantalla, sección, elemento y fuente',
+    'API propia para recolección y consulta de métricas',
+    'Agregaciones optimizadas por día, sección y tipo de evento',
+    'Protección mediante token interno y rate limiting',
+    'Detección básica de bots y tráfico no válido',
+    'Arquitectura reutilizable en proyectos SaaS y SPAs',
+  ],
+  results: [
+    'Visibilidad clara del uso real del producto',
+    'Datos accionables para priorizar mejoras de UI y UX',
+    'Sistema desacoplado de proveedores externos de analytics',
+    'Respeto total por la privacidad del usuario',
+    'Base sólida para métricas avanzadas y dashboards internos',
+  ],
+  media: [],
+  links: {
+    "live": "https://brandoncasvdev.retool.com/embedded/public/f9b7d0bf-fa30-42a9-96d6-6652e76553bf",
+    "repo": "https://bitbucket.org/easy-front-for-us/tracking-mapachedev/src/main/"
+  },
+  status: 'Implementado y en uso',
+}
+
 ];
