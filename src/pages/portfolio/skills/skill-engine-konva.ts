@@ -36,7 +36,6 @@ export class SkillPathKonva {
       draggable: true,
     });
 
-    // disable Embla when dragging canvas
     this.stage.on("dragstart", () => this.disableEmbla?.());
     this.stage.on("dragend",   () => this.enableEmbla?.());
 
@@ -49,21 +48,16 @@ export class SkillPathKonva {
     this.createSpline();
     this.enableInteractions();
     this.enableZoom();
+    this.enableOutsideClickClose();
     this.updateEverything();
   }
 
-  /* ========================================================
-      BLOQUEAR SCROLL DE EMBLA (importante)
-  ======================================================== */
   handleSlideBlocking() {
     ["pointerdown", "pointermove", "touchmove", "wheel"].forEach(ev => {
       this.container.addEventListener(ev, e => e.stopPropagation());
     });
   }
 
-  /* ========================================================
-      CREATE SKILL CIRCLES (anchors)
-  ======================================================== */
   createSkillNodes() {
     const w = this.stage.width();
     const h = this.stage.height();
@@ -126,9 +120,6 @@ export class SkillPathKonva {
     });
   }
 
-  /* ========================================================
-      BUILD SPLINE
-  ======================================================== */
   createSpline() {
     this.spline = new Konva.Line({
       stroke: "#7fffd4",
@@ -144,9 +135,6 @@ export class SkillPathKonva {
     this.spline.moveToBottom();
   }
 
-  /* ========================================================
-      UPDATE LINE + LABELS
-  ======================================================== */
   updateEverything() {
     const points: number[] = [];
 
@@ -169,25 +157,19 @@ export class SkillPathKonva {
     this.layer.batchDraw();
   }
 
-  /* ========================================================
-      NODE INTERACTIONS
-  ======================================================== */
   enableInteractions() {
     this.nodes.forEach((node, index) => {
       const skillName = (node as any).skillName;
       const label = this.labels[index];
 
-      // DRAG
       node.on("dragstart", () => this.disableEmbla?.());
       node.on("dragmove", () => this.updateEverything());
       node.on("dragend",   () => this.enableEmbla?.());
 
-      // HOVER — abre burbuja pero NO toca activeGlow
       node.on("mouseover", () => {
         document.body.style.cursor = "pointer";
 
-        // if (!this.activeSkillName) 
-this.openBubble(skillName);
+      this.openBubble(skillName);
         node.to({
           scaleX: 1.12,
           scaleY: 1.12,
@@ -200,13 +182,8 @@ this.openBubble(skillName);
 
       node.on("mouseout", () => {
         document.body.style.cursor = "default";
+        this.closeAllBubbles();
 
-        // Si no hay activo → cerrar burbujas
-        // if (!this.activeSkillName) {
-          this.closeAllBubbles();
-        // }
-
-        // Reset sólo si NO es el activo
         if (this.activeSkillName !== skillName) {
           node.to({
             scaleX: 1,
@@ -220,7 +197,6 @@ this.openBubble(skillName);
         label.to({ scaleX: 1, scaleY: 1, duration: 0.12 });
       });
 
-      // CLICK — toggle
       node.on("click tap", () => {
         if (this.activeSkillName === skillName) {
           this.activeSkillName = null;
@@ -235,9 +211,6 @@ this.openBubble(skillName);
     });
   }
 
-  /* ========================================================
-      ZOOM
-  ======================================================== */
   enableZoom() {
     this.stage.on("wheel", (e) => {
       e.evt.preventDefault();
@@ -266,9 +239,6 @@ this.openBubble(skillName);
     });
   }
 
-  /* ========================================================
-      BUBBLE OPEN / CLOSE
-  ======================================================== */
   openBubble(skillName: string) {
     document.querySelectorAll(".bubble").forEach(el => el.classList.remove("active"));
 
@@ -288,17 +258,11 @@ this.openBubble(skillName);
     this.activeSkillName = null;
   }
 
-  /* ========================================================
-      EXTERNAL CALL — from Portfolio
-  ======================================================== */
   setActiveByExternal(skill: string) {
     this.activeSkillName = skill;
     this.openBubble(skill);
   }
 
-  /* ========================================================
-      GLOW LOGIC
-  ======================================================== */
   private updateActiveGlow() {
     this.nodes.forEach((node) => {
       const name = (node as any).skillName;
@@ -323,9 +287,6 @@ this.openBubble(skillName);
     });
   }
 
-  /* ========================================================
-      DEBUG
-  ======================================================== */
   logPositions() {
     console.log(
       "🔍 Layout actual:",
@@ -370,4 +331,18 @@ this.openBubble(skillName);
     this.stage.batchDraw();
   }
 
+  private enableOutsideClickClose() {
+    const isMobile = window.matchMedia("(max-width: 768px)").matches;
+    if (!isMobile) return;
+
+    this.stage.on("pointerdown tap", (e) => {
+      if (!this.activeSkillName) return;
+
+      const target = e.target;
+      if (target instanceof Konva.Circle || target instanceof Konva.Text) return;
+
+      this.closeAllBubbles();
+      this.updateActiveGlow();
+    });
+  }
 }

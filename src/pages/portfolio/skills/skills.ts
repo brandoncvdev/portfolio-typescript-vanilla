@@ -13,14 +13,21 @@ export class SkillsManager {
       enableEmbla: () => embla.reInit({ dragFree: true }),
     });
 
-    document.getElementById("zoom-in")!.onclick = () => this.konvaEngine.zoomIn();
-    document.getElementById("zoom-out")!.onclick = () => this.konvaEngine.zoomOut();
-    document.getElementById("reset-view")!.onclick = () => this.konvaEngine.resetView();
-    // document.getElementById("info-btn")!.onclick = () => this.skills.showInfo();
+    document.getElementById("zoom-in")!.onclick = () => {
+      this.konvaEngine.zoomIn()
+    };
+    document.getElementById("zoom-out")!.onclick = () => {
+      this.konvaEngine.zoomOut()
+    };
+    document.getElementById("reset-view")!.onclick = () => {
+      this.konvaEngine.resetView();
+    }
   }
 
   private collapseAll() {
     this.cards.forEach(card => {
+      console.log('opening card: ', card);
+      
       card.classList.remove('expanded', 'visible');
       card.classList.add('collapsed');
     });
@@ -38,6 +45,7 @@ export class SkillsManager {
   }
 
   public openBubble(name: string): void {
+    console.log('opening card: ', name);
     this.konvaEngine.openBubble(name);
   }
 }
