@@ -54,8 +54,8 @@ export class PortfolioNav {
       a.classList.add('logo');
       const img = document.createElement('img');
       img.src = logo;
-      img.height = 50;
-      img.width = 50;
+      // img.height = 100;
+      // img.width = 50;
       img.alt = 'Inicio';
       img.className = 'nav-logo';
       img.style.borderRadius = '50%';

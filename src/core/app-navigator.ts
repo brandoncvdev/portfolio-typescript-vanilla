@@ -19,7 +19,7 @@ export class AppNavigator {
       if (path === "portfolio") {
         return await routeGuard.guardPortfolio();
       }
-      
+
       return true;
     });
 
