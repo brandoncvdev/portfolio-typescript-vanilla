@@ -20,7 +20,7 @@
 .modal {
   background: color-mix(in srgb, var(--surface), black 5%);
   width: 80%;
-  padding: 2rem;
+  padding: 0;
   border-radius: 1rem;
   box-shadow: 0 4px 24px rgb(0 0 0 / 0.4);
   overflow-y: auto;
@@ -36,7 +36,21 @@
   cursor: pointer;
 }
 
+.modal-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
 
+  background: linear-gradient(
+    180deg,
+    rgba(11, 18, 36, 0.95),
+    rgba(11, 18, 36, 0.85)
+  );
+
+  backdrop-filter: blur(8px);
+  padding-bottom: .5rem;
+  margin-bottom: .75rem;
+}
 
 .modal-desc {
   opacity: .9;

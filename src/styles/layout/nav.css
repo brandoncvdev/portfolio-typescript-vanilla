@@ -261,3 +261,23 @@ nav a[aria-current="page"]:not(.logo) {
     height: 170px;
   }
 }
+
+
+@media (max-width: 768px) {
+  .navigation-app-container {
+    width: 90%;
+    height: 72px;
+    padding: 8px 14px;
+    border-radius: 18px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.45);
+  }
+
+  #portfolio-nav .nav-item {
+    width: 28px;
+    height: 28px;
+  }
+
+  #portfolio-nav .nav-item.active {
+    transform: scale(1.25);
+  }
+}

@@ -36,3 +36,9 @@
 
 .slide h1, .slide h2 { margin: .2rem 0; }
 .kpi { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+@media (max-width: 768px) {
+  .slide {
+    padding-bottom: calc(72px + 32px); /* barra + margen visual */
+  }
+}

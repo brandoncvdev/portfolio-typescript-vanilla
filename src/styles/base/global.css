@@ -44,3 +44,46 @@ body {
   margin-bottom: 20px;
   object-fit: contain;
 }
+
+.intro-text {
+  max-width: 100%;
+  overflow-x: hidden;
+  padding-inline: 0;
+}
+
+.intro-text h1 {
+  font-size: 2rem;
+  line-height: 1.25;
+  margin-bottom: .4rem;
+}
+
+.intro-text h2 {
+  font-size: 1.2rem;
+  line-height: 1.45;
+  font-weight: 500;
+  margin-bottom: .6rem;
+}
+
+.intro-text p.muted {
+  font-size: .95rem;
+  line-height: 1.5;
+  opacity: .75;
+  margin: .2rem 0;
+}
+
+@media (max-width: 768px) {
+  .intro-text h1 {
+    font-size: 1.6rem;
+    line-height: 1.25;
+  }
+
+  .intro-text h2 {
+    font-size: 1.05rem;
+    line-height: 1.4;
+  }
+
+  .intro-text p.muted {
+    font-size: .9rem;
+    line-height: 1.45;
+  }
+}

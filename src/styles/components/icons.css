@@ -1,13 +1,36 @@
-.icon-home { width: 40px; height: 40px; }
+.icon-home {
+  max-width: 100%;
+  max-height: 100%;
+}
+
 .icon-wrapper {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+
   will-change: transform;
   animation: buzzX var(--buzz-duration, 15s) ease-in-out infinite;
   animation-delay: var(--buzz-delay, 0s);
 }
+
 .icon-wrapper img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+
   will-change: transform;
   animation: floatY var(--float-duration, 18s) ease-in-out infinite;
   animation-delay: var(--float-delay, 0s);
   transform-origin: center;
+}
+
+@media (max-width: 768px) {
+  .icon-wrapper {
+    width: 34px;
+    height: 34px;
+  }
 }

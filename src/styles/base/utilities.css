@@ -1,5 +1,9 @@
 
-.row { display: flex; flex-direction: row; }
+.row { 
+  display: flex; flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+}
 .col { display: flex; flex-direction: column; }
 .center-col-h { justify-self: center; align-items: center; }
 .align-bottom { align-items: end; }
@@ -7,3 +11,9 @@
 .text-center { text-align: center; }
 .mt-10 { margin-top: 10px; }
 .relative { position: relative; }
+.px-2rem { 
+  padding-right: 2rem;
+  padding-left: 2rem; 
+}
+.pt-2rem { padding-top: 2rem;}
+.pb-2rem { padding-bottom: 2rem;}
