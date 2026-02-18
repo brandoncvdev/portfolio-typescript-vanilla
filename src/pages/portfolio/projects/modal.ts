@@ -1,4 +1,5 @@
 import { animate } from '@motionone/dom';
+import { trackService } from "../../../core/services/track.service";
 
 interface FullscreenFix extends HTMLElement {
   webkitRequestFullscreen?: () => void;
@@ -60,21 +61,27 @@ export class ModalCarousel {
   private items: HTMLElement[];
   private index = 0;
 
-  constructor(root: HTMLElement) {
+  constructor(root: HTMLElement, project: string) {
     this.track = root.querySelector('.carousel-track') as HTMLElement;
     this.items = Array.from(root.querySelectorAll('.carousel-item'));
     console.log('modal carousel: ', root, this.track, this.items);
     
 
-    root.querySelector('.prev')?.addEventListener('click', () => this.prev());
-    root.querySelector('.next')?.addEventListener('click', () => this.next());
+    root.querySelector('.prev')?.addEventListener('click', () => {
+      this.prev();
+      this.trackNav('prev', project);
+    });
+    root.querySelector('.next')?.addEventListener('click', () => {
+      this.next()
+      this.trackNav('next', project);
+    });
 
-    this.enableZoomAndFullscreen(root);
+    this.enableZoomAndFullscreen(root, project);
     this.update();
     this.enableDrag(root);
   }
 
-  private enableZoomAndFullscreen(root: HTMLElement) {
+  private enableZoomAndFullscreen(root: HTMLElement, project: string) {
     const mediaEl = root.querySelector('.carousel-item img, .carousel-item video') as HTMLElement;
 
     if (!mediaEl) return;
@@ -87,7 +94,15 @@ export class ModalCarousel {
     // 1️⃣ Click simple → entrar a fullscreen
     mediaEl.addEventListener('click', () => {
       if (!isFullscreen) {
-        this.enterFullscreen(root); 
+        this.enterFullscreen(root);
+        
+        trackService.track('open', {
+          category: 'portfolio',
+          section: 'projects',
+          element: 'project_media_viewer',
+          label: project
+        });
+        
         isFullscreen = true;
         return;
       }
@@ -196,6 +211,16 @@ export class ModalCarousel {
       const dx = e.changedTouches[0].clientX - startX;
       if (dx > 50) this.prev();
       if (dx < -50) this.next();
+    });
+  }
+
+  private trackNav(direction: 'prev' | 'next', project: string) {
+    trackService.track('click', {
+      category: 'portfolio',
+      section: 'projects',
+      element: 'project_media_nav',
+      label: project,
+      source: direction
     });
   }
 }

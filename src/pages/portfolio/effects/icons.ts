@@ -1,3 +1,5 @@
+import { trackService } from "../../../core/services/track.service";
+
 export class IconEffects {
   initLayeredIcons() {
     // Buzz animations
@@ -35,8 +37,28 @@ export class IconEffects {
     document.querySelectorAll<HTMLElement>('.btn-transparent').forEach((btn) => {
       const msg = btn.dataset.toast ?? '';
 
+      if (btn.id === 'cv') {
+        btn.addEventListener('click', async () => {
+          trackService.track('click', {
+            category: 'portfolio',
+            section: 'home',
+            element: 'download_cv',
+            label: 'curriculum'
+          });
+          await navigator.clipboard.writeText('brandon@mapachedev.com');
+          showToast(msg || 'Correo copiado');
+        });
+        return;
+      }
+
       if (btn.id === 'copy-email-btn') {
         btn.addEventListener('click', async () => {
+          trackService.track('copy', {
+            category: 'portfolio',
+            section: 'home',
+            element: 'contact_email',
+            label: 'email'
+          });
           await navigator.clipboard.writeText('brandon@mapachedev.com');
           showToast(msg || 'Correo copiado');
         });
@@ -45,6 +67,13 @@ export class IconEffects {
 
       if (btn.id === 'linkedin') {
         btn.addEventListener('click', () => {
+          trackService.track('click', {
+            category: 'portfolio',
+            section: 'home',
+            element: 'external_link',
+            label: 'linkedin_profile',
+            destination: 'linkedin'
+          });
           setTimeout(() => {
             window.open('https://www.linkedin.com/in/brandon-castillo777/', '_blank');
             showToast(msg);
@@ -55,6 +84,13 @@ export class IconEffects {
       if (btn.id === 'github') {
         btn.addEventListener('click', () => {
           setTimeout(() => {
+            trackService.track('click', {
+              category: 'portfolio',
+              section: 'home',
+              element: 'external_link',
+              label: 'github_profile',
+              destination: 'github'
+            });
             window.open('https://github.com/brandoncvdev', '_blank');
             showToast(msg);
           }, 1000);
