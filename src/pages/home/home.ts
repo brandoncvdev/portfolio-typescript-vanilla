@@ -2,7 +2,6 @@ import { Component } from "mapachito";
 import { trackService } from "../../core/services/track.service";
 
 export class HomeComponent extends Component {
-  private root: any;
   render() {
   this.setHTML(`
     <div class="landing consulting">
@@ -74,6 +73,11 @@ export class HomeComponent extends Component {
 
       <footer class="footer">
         <p>© 2025 MapacheDev · Consultoría Técnica</p>
+        <nav class="legal-links">
+          <a href="/privacy">Política de Privacidad</a>
+          <span>·</span>
+          <a href="/terms">Condiciones del Servicio</a>
+        </nav>
       </footer>
 
     </div>
@@ -82,12 +86,22 @@ export class HomeComponent extends Component {
 
 
   onMount() {
-    trackService.track("page_view", { category: "home" });
+    trackService.track('section_view', {
+      category: 'mapachedev',
+      section: 'home-mapachedev',
+      source: 'initial_load'
+    });
 
     const consultar = this.el.querySelector("#consultar");
     if (consultar) {
       consultar.addEventListener("click", () => {
-        trackService.track("click_agendar_consulta", { category: "home" });
+        trackService.track('click', {
+          category: 'mapachedev',
+          section: 'home-mapachedev',
+          element: 'calendly_cta',
+          label: 'book_consultation',
+          source: 'hero'
+        });
         this.openCalendly();
       });
     }
@@ -95,7 +109,12 @@ export class HomeComponent extends Component {
     const contactar = this.el.querySelector("#contactar");
     if (contactar) {
       contactar.addEventListener("click", () => {
-        trackService.track("click_contacto_correo", { category: "home" });
+        trackService.track('click', {
+          category: 'mapachedev',
+          section: 'home-mapachedev',
+          element: 'contact_email',
+          label: 'send_email'
+        });
         window.location.href = "mailto:hola@mapachedev.com";
       });
     }
@@ -103,12 +122,17 @@ export class HomeComponent extends Component {
     const finalCTA = this.el.querySelector("#cta-final");
     if (finalCTA) {
       finalCTA.addEventListener("click", () => {
-        trackService.track("click_agendar_consulta_footer", { category: "home" });
+        trackService.track('click', {
+          category: 'mapachedev',
+          section: 'home-mapachedev',
+          element: 'calendly_cta',
+          label: 'book_consultation',
+          source: 'footer'
+        });
         this.openCalendly();
       });
     }
 
-    // Track de scroll
     this.setupScrollTracking();
   }
 
