@@ -1,3 +1,5 @@
+import { env } from "./env.service";
+
 export class AuthService {
   private USER_TOKEN = "mapachedev_visit_token";
 
@@ -22,7 +24,7 @@ export class AuthService {
     if (!token) return false;
 
     try {
-      const res = await fetch("http://localhost:3000/auth/validate", {
+      const res = await fetch(`${env.API_BASE_URL}/auth/validate`, {
         headers: { Authorization: "Bearer " + token }
       });
       const data = await res.json();
