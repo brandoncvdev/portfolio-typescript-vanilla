@@ -1,31 +1,17 @@
-export const createProjectCard = (p: any) => {
-  const tags = p.stack
-    .map((s: string) => `<span class="chip">${s}</span>`)
-    .join('');
+import { Project } from "./projects";
 
-  const tagline = p.tagline
-    ? `<p class="tagline">${p.tagline}</p>`
-    : '';
+const renderTags = (stack: string[]): string =>
+  stack.map(s => `<span class="chip">${s}</span>`).join('');
 
-  const role = p.role
-    ? `<p class="role">${p.role}</p>`
-    : '';
-
-  const status = p.status
-    ? `<span class="status">${p.status}</span>`
-    : '';
-
-  return `
-    <article class="card" data-name="${p.name}">
-      <h3>${p.name}</h3>
-      ${tagline}
-      <p class="desc">${p.desc}</p>
-      <div class="tags">${tags}</div>
-
-      <div class="meta">
-        ${role}
-        ${status}
-      </div>
-    </article>
-  `;
-};
+export const createProjectCard = (p: Project): string => `
+  <article class="card" data-name="${p.name}">
+    <h3 class="card__title">${p.name}</h3>
+    ${p.tagline ? `<p class="card__tagline">${p.tagline}</p>` : ''}
+    <p class="card__desc">${p.desc}</p>
+    <div class="card__tags">${renderTags(p.stack)}</div>
+    <div class="card__meta">
+      ${p.role   ? `<p class="card__role">${p.role}</p>`     : ''}
+      ${p.status ? `<span class="card__status">${p.status}</span>` : ''}
+    </div>
+  </article>
+`;
