@@ -1,12 +1,111 @@
-:root {
-  --bg: #000000;
-  --surface: #11172a;
-  --surface-hover: #1b2440;
-  --text: #fdfdfd;
-  --muted: #94a3b8;
-  --primary: #6c63ff;
-  --accent: #00d4a6;
-  --ring: rgba(108, 99, 255, .45);
-  --radius: 1rem;
-  --transition: 0.25s ease;
+:root, .dark {
+  /* Fondos */
+  --color-bg:              #080b14;   /* Azul muy oscuro, no negro puro */
+  --color-surface:         #0f1629;   /* Cards y contenedores */
+  --color-surface-hover:   #162040;   /* Hover de superficies */
+  --color-border:          #1e2d4a;   /* Bordes sutiles */
+  --color-border-accent:   #2a3f6f;   /* Bordes con más presencia */
+
+  /* Marca — Eléctrico */
+  --color-primary:         #4f7cff;   /* Azul eléctrico (reemplaza el púrpura) */
+  --color-primary-hover:   #6b93ff;
+  --color-primary-glow:    rgba(79, 124, 255, 0.25);
+  --color-secondary:       #00e5b0;   /* Verde más brillante (evolución del actual) */
+  --color-secondary-hover: #00ffca;
+  --color-secondary-glow:  rgba(0, 229, 176, 0.20);
+
+  /* Texto */
+  --color-text-primary:    #e8edf8;   /* Blanco cálido, no puro */
+  --color-text-secondary:  #8b9ab8;   /* Gris azulado */
+  --color-text-muted:      #4a5a7a;   /* Muy tenue */
+
+  /* Estados */
+  --color-error:           #ff4d6d;
+  --color-success:         #00e5b0;   /* Mismo que secondary */
+  --color-warning:         #ffb347;
+
+  /* --- Tipografía (en :root, .dark) --- */
+  --font-family-base:    'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-family-mono:    'JetBrains Mono', 'Fira Code', monospace;
+
+  --font-size-xs:        0.75rem;
+  --font-size-sm:        0.875rem;
+  --font-size-base:      1rem;
+  --font-size-lg:        1.125rem;
+  --font-size-xl:        1.25rem;
+  --font-size-2xl:       1.5rem;
+  --font-size-3xl:       1.875rem;
+  --font-size-4xl:       2.25rem;
+  --font-size-5xl:       3rem;
+  --font-size-6xl:       3.75rem;
+
+  --font-weight-normal:   400;
+  --font-weight-medium:   500;
+  --font-weight-semibold: 600;
+  --font-weight-bold:     700;
+
+  --line-height-tight:   1.1;
+  --line-height-base:    1.6;
+  --line-height-relaxed: 1.75;
+
+  /* --- Espaciado (en :root, .dark) --- */
+  --space-xs:   0.25rem;   /*  4px */
+  --space-sm:   0.5rem;    /*  8px */
+  --space-md:   1rem;      /* 16px */
+  --space-lg:   1.5rem;    /* 24px */
+  --space-xl:   2rem;      /* 32px */
+  --space-2xl:  3rem;      /* 48px */
+  --space-3xl:  4rem;      /* 64px */
+  --space-4xl:  6rem;      /* 96px */
+
+  /* --- Radios (en :root, .dark) --- */
+  --radius-sm:   0.25rem;
+  --radius-md:   0.5rem;
+  --radius-lg:   1rem;
+  --radius-xl:   1.5rem;
+  --radius-full: 9999px;
+
+  /* --- Sombras (en :root, .dark) --- */
+  --shadow-sm:  0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow-md:  0 4px 16px rgba(0, 0, 0, 0.5);
+  --shadow-lg:  0 8px 32px rgba(0, 0, 0, 0.6);
+
+  /* --- Transiciones (en :root, .dark) --- */
+  --transition-fast:   150ms ease;
+  --transition-base:   250ms ease;
+  --transition-slow:   400ms ease;
+
+  /* --- Gradientes de fondo --- */
+  --color-gradient-a: rgba(30, 0, 60, 0.6);   /* Púrpura oscuro — esquina derecha */
+  --color-gradient-b: rgba(0, 30, 50, 0.5);   /* Azul petróleo — esquina izquierda */
+}
+
+.light {
+  /* Fondos */
+  --color-bg:              #f4f6fc;   /* Blanco azulado, no puro */
+  --color-surface:         #ffffff;
+  --color-surface-hover:   #eef1fa;
+  --color-border:          #dde3f0;
+  --color-border-accent:   #c4cfe8;
+
+  /* Marca — mismos acentos, se ven bien en claro también */
+  --color-primary:         #3d6be8;   /* Azul ligeramente más oscuro en light */
+  --color-primary-hover:   #2d5bd4;
+  --color-primary-glow:    rgba(61, 107, 232, 0.15);
+  --color-secondary:       #00b890;   /* Verde más oscuro en light */
+  --color-secondary-hover: #009e7a;
+  --color-secondary-glow:  rgba(0, 184, 144, 0.15);
+
+  /* Texto */
+  --color-text-primary:    #0d1530;   /* Azul muy oscuro */
+  --color-text-secondary:  #4a5a7a;
+  --color-text-muted:      #8b9ab8;
+
+  /* Estados */
+  --color-error:           #d63651;
+  --color-success:         #00b890;
+  --color-warning:         #e09030;
+
+  --color-gradient-a: rgba(180, 200, 255, 0.4);
+  --color-gradient-b: rgba(180, 240, 220, 0.3);
 }
