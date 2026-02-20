@@ -1,11 +1,21 @@
+/* =========================================
+   SKILLS — Área de habilidades con canvas Konva
+   ========================================= */
+
+/* --- Contenedor principal --- */
 #skills-area {
   position: relative;
+  width: 100%;
+  height: 100%;
 }
 
+/* --- Canvas orbital (Konva) --- */
 #skills-orbital {
   position: absolute;
-  top: 0; left: 0;
-  width: 100%; height: 100%;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
   z-index: 1;
 }
 
@@ -14,6 +24,7 @@
   z-index: 1;
 }
 
+/* --- Burbujas de detalle --- */
 #skills-bubbles {
   position: absolute;
   inset: 0;
@@ -29,171 +40,184 @@
   max-width: 820px;
   opacity: 0;
   pointer-events: none;
-
   transform: translateX(-50%) translateY(-20px) scale(0.95);
 
-  background: rgba(255,255,255,0.06);
+  background: color-mix(in srgb, var(--color-surface) 80%, transparent);
   backdrop-filter: blur(18px);
-  border-radius: 20px;
-  border: 1px solid rgba(255,255,255,0.20);
-
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-border-accent);
   padding: 0;
   overflow: hidden;
-
-  transition: opacity .35s ease,
-              transform .35s ease,
-              padding .35s ease;
   z-index: 15;
+
+  transition:
+    opacity var(--transition-base),
+    transform var(--transition-base),
+    padding var(--transition-base);
 }
 
 .bubble.active {
   opacity: 1;
   pointer-events: auto;
   transform: translateX(-50%) translateY(0) scale(1);
-  padding: 24px 32px;
+  padding: var(--space-lg) var(--space-2xl);
 }
 
+/* --- Lista de items --- */
 .bubble ul {
   margin: 0;
   padding: 0;
   list-style: none;
-
   display: grid;
   grid-template-columns: repeat(2, minmax(200px, 1fr));
-  gap: 10px 26px;
+  gap: var(--space-sm) var(--space-xl);
 }
-
 
 .bubble li {
   opacity: 0;
   transform: translateY(10px);
-  color: #e8faff;
-  font-size: .85rem;
-  padding-left: 18px;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  padding-left: var(--space-md);
   position: relative;
-  transition: opacity .35s ease, transform .35s ease;
+  transition:
+    opacity var(--transition-base),
+    transform var(--transition-base);
 }
 
 .bubble li::before {
-  content: "";
+  content: '';
   position: absolute;
   left: 0;
-  top: 9px;
+  top: 8px;
   width: 6px;
   height: 6px;
-  border-radius: 50%;
-  background: #7fffd4;
-  box-shadow: 0 0 6px #7fffd4;
+  border-radius: var(--radius-full);
+  background: var(--color-secondary);
+  box-shadow: 0 0 6px var(--color-secondary-glow);
 }
 
-.bubble.active li:nth-child(1) { opacity: 1; transform: translateY(0); transition-delay: .05s; }
-.bubble.active li:nth-child(2) { opacity: 1; transform: translateY(0); transition-delay: .10s; }
-.bubble.active li:nth-child(3) { opacity: 1; transform: translateY(0); transition-delay: .15s; }
-.bubble.active li:nth-child(4) { opacity: 1; transform: translateY(0); transition-delay: .20s; }
-.bubble.active li:nth-child(5) { opacity: 1; transform: translateY(0); transition-delay: .25s; }
-.bubble.active li:nth-child(6) { opacity: 1; transform: translateY(0); transition-delay: .30s; }
-.bubble.active li:nth-child(7) { opacity: 1; transform: translateY(0); transition-delay: .35s; }
-.bubble.active li:nth-child(8) { opacity: 1; transform: translateY(0); transition-delay: .40s; }
-.bubble.active li:nth-child(9) { opacity: 1; transform: translateY(0); transition-delay: .45s; }
+/* Stagger animado de items al activarse */
+.bubble.active li:nth-child(1)  { opacity: 1; transform: translateY(0); transition-delay: .05s; }
+.bubble.active li:nth-child(2)  { opacity: 1; transform: translateY(0); transition-delay: .10s; }
+.bubble.active li:nth-child(3)  { opacity: 1; transform: translateY(0); transition-delay: .15s; }
+.bubble.active li:nth-child(4)  { opacity: 1; transform: translateY(0); transition-delay: .20s; }
+.bubble.active li:nth-child(5)  { opacity: 1; transform: translateY(0); transition-delay: .25s; }
+.bubble.active li:nth-child(6)  { opacity: 1; transform: translateY(0); transition-delay: .30s; }
+.bubble.active li:nth-child(7)  { opacity: 1; transform: translateY(0); transition-delay: .35s; }
+.bubble.active li:nth-child(8)  { opacity: 1; transform: translateY(0); transition-delay: .40s; }
+.bubble.active li:nth-child(9)  { opacity: 1; transform: translateY(0); transition-delay: .45s; }
 .bubble.active li:nth-child(10) { opacity: 1; transform: translateY(0); transition-delay: .50s; }
 .bubble.active li:nth-child(11) { opacity: 1; transform: translateY(0); transition-delay: .55s; }
 .bubble.active li:nth-child(12) { opacity: 1; transform: translateY(0); transition-delay: .60s; }
 
+/* --- Controles de zoom --- */
+#skills-controls {
+  position: absolute;
+  top: var(--space-lg);
+  right: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  z-index: 2000;
+}
 
+.ctrl-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-accent);
+  background: color-mix(in srgb, var(--color-surface) 85%, transparent);
+  backdrop-filter: blur(10px);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-lg);
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.ctrl-btn:hover {
+  background: var(--color-surface-hover);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  transform: scale(1.08);
+}
+
+.ctrl-btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* --- Tooltip global --- */
+#global-tooltip {
+  position: fixed;
+  pointer-events: none;
+  z-index: 999999;
+  padding: var(--space-xs) var(--space-sm);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-accent);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-xs);
+  border-radius: var(--radius-sm);
+  opacity: 0;
+  transform: translate(-50%, -70%);
+  transition: opacity var(--transition-fast);
+  white-space: nowrap;
+  backdrop-filter: blur(8px);
+  box-shadow: var(--shadow-md);
+}
+
+/* --- Mobile --- */
 @media (max-width: 720px) {
   .bubble {
-    top: -20px;
-    left: 50%;
     width: 94%;
     max-width: none;
-    padding: 18px 20px;
     transform: translateX(-50%) translateY(-15px) scale(0.96);
   }
 
   .bubble.active {
     transform: translateX(-50%) translateY(0) scale(1);
+    padding: var(--space-md) var(--space-lg);
   }
 
   .bubble ul {
     grid-template-columns: 1fr;
-    gap: 8px 0;
+    gap: var(--space-xs) 0;
   }
 
   .bubble li {
-    font-size: .9rem;
-    line-height: 1.35;
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-base);
+  }
+
+  #skills-controls {
+    top: var(--space-sm);
+    right: var(--space-sm);
   }
 }
 
-
+/* --- Wide screens --- */
 @media (min-width: 1440px) {
   .bubble {
     max-width: 960px;
-    padding: 28px 40px;
   }
+
+  .bubble.active {
+    padding: var(--space-xl) var(--space-3xl);
+  }
+
   .bubble ul {
     grid-template-columns: repeat(2, minmax(260px, 1fr));
-    gap: 14px 34px;
+    gap: var(--space-md) var(--space-2xl);
   }
 
   .bubble li {
-    font-size: 1rem;
+    font-size: var(--font-size-base);
   }
-}
-
-
-/* Contenedor de los botones */
-#skills-controls {
-  position: absolute;
-  top: 20px;
-  right: -10px;
-  display: flex;
-  gap: 10px;
-  flex-direction: column;
-  z-index: 2000;
-}
-
-/* Botón base */
-.ctrl-btn {
-  background: rgba(255,255,255,0.12);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255,255,255,0.25);
-  width: 38px;
-  height: 38px;
-  border-radius: 8px;
-  font-size: 19px;
-  color: #e6ffff;
-  cursor: pointer;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  transition: all .25s ease;
-  position: relative;
-}
-
-.ctrl-btn:hover {
-  background: rgba(255,255,255,0.22);
-  transform: scale(1.08);
-}
-
-#global-tooltip {
-  position: fixed;
-  pointer-events: none;
-  z-index: 999999;
-  padding: 6px 10px;
-  background: rgba(15, 30, 45, 0.92);
-  color: #eaffff;
-  font-size: 12px;
-  border-radius: 6px;
-  opacity: 0;
-  transform: translate(-50%, -70%);
-  transition: opacity .20s ease;
-  white-space: nowrap;
-  backdrop-filter: blur(8px) saturate(140%);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-}
-
-
-.ctrl-btn:hover::after {
-  opacity: 1;
 }
