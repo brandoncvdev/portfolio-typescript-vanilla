@@ -1,110 +1,107 @@
+/* =========================================
+   CARD
+   ========================================= */
+
+/* --- Grid --- */
 .card-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(260px, 3fr));
-  gap: 1.2rem;
-  padding: 1rem 0;
-}
-
-.card {
-  position: relative;
-  background: radial-gradient(125% 125% at 50% 10%, #0b1224 30%, #000000 90%);
-  border: 1px solid color-mix(in srgb, var(--primary) 20%, #1e293b);
-  border-radius: var(--radius);
-  padding: 1.2rem;
-  transition: transform var(--transition), box-shadow var(--transition);
-
-  display: flex;
-  flex-direction: column;
-  gap: .75rem;
-}
-
-
-.card:hover {
-  transform: translateY(-4px);
-  border-color: color-mix(in srgb, var(--primary) 40%, #334155);
-  box-shadow: 0 0 12px color-mix(in srgb, var(--primary) 20%, transparent);
-}
-
-.card h3 {
-  font-size: 1.1rem;
-  margin: 0;
-}
-
-.card .tagline {
-  font-size: .9rem;
-  opacity: .75;
-  margin: 0;
-}
-
-.card .desc {
-  font-size: .95rem;
-  line-height: 1.45;
-  opacity: .9;
-  margin: 0;
-}
-
-.card .tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .4rem;
-  margin: .25rem 0 .1rem;
-}
-
-.card .meta {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: .25rem;
-}
-
-.card .role {
-  font-size: .85rem;
-  opacity: .7;
-}
-
-.card .status {
-  font-size: .75rem;
-  color: var(--primary);
-  opacity: .8;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .card:hover {
-    transform: translateY(-4px);
-    border-color: color-mix(in srgb, var(--primary) 40%, #334155);
-    box-shadow: 0 0 12px color-mix(in srgb, var(--primary) 20%, transparent);
-  }
-}
-
-.card-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(260px, 3fr));
-  gap: 1.2rem;
-  padding: 1rem 0;
+  grid-template-columns: repeat(2, minmax(260px, 1fr));
+  gap: var(--space-lg);
+  padding: var(--space-md) 0;
 }
 
 @media (max-width: 768px) {
   .card-grid {
     grid-template-columns: 1fr;
-    gap: 1rem;
-    padding: .6rem 0;
+    gap: var(--space-md);
+    padding: var(--space-sm) 0;
   }
+}
 
+/* --- Card base --- */
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-lg);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  transition:
+    border-color var(--transition-base),
+    box-shadow var(--transition-base),
+    transform var(--transition-base);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card:hover {
+    transform: translateY(-4px);
+    border-color: var(--color-primary);
+    box-shadow:
+      0 0 0 1px var(--color-primary),
+      0 8px 32px var(--color-primary-glow);
+  }
+}
+
+/* --- Contenido --- */
+.card h3 {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+.card .tagline {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+.card .desc {
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-base);
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+/* --- Tags --- */
+.card .tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin: var(--space-xs) 0;
+}
+
+/* --- Meta (role + status) --- */
+.card .meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  padding-top: var(--space-sm);
+}
+
+.card .role {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.card .status {
+  font-size: var(--font-size-xs);
+  font-family: var(--font-family-mono);
+  color: var(--color-primary);
+}
+
+/* --- Mobile --- */
+@media (max-width: 768px) {
   .card {
-    padding: 1rem;
-    border-radius: calc(var(--radius) - 4px);
-    gap: .65rem;
+    padding: var(--space-md);
+    border-radius: var(--radius-md);
+    gap: var(--space-xs);
   }
 
   .card h3 {
-    font-size: 1rem;
-  }
-
-  .card .desc,
-  .card .tagline,
-  .card .role,
-  .card .status {
-    font-size: .9rem;
-    opacity: .85;
+    font-size: var(--font-size-base);
   }
 }
