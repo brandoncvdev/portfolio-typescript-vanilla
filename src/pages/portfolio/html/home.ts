@@ -1,85 +1,100 @@
 export const homeHTML = `
 <section class="slide" id="home" aria-label="Inicio">
-  <div class="center-page-content">
-    <img class="me-image" src="yoo.jpg" alt="Foto de Brandon" />
-    
-    <div class="w-full text-center intro-text">
-      <h1>
-        Hola, soy Brandon 👋<br>
+  <div class="portfolio-home">
+
+    <img
+      class="portfolio-home__avatar"
+      src="yoo.jpg"
+      alt="Foto de Brandon"
+    />
+
+    <div class="portfolio-home__intro">
+      <h1 class="portfolio-home__name">
+        Hola, soy Brandon <span aria-hidden="true">👋</span>
       </h1>
 
-      <h2>
+      <h2 class="portfolio-home__role">
         Desarrollador JavaScript especializado en interfaces fluidas.
       </h2>
 
-      <p class="muted">
+      <p class="portfolio-home__stack">
         Angular · Ionic · Go · NestJS · Postgres · Docker · UI avanzada y animaciones
       </p>
 
-      <p class="muted">
+      <p class="portfolio-home__bio">
         Fullstack con enfoque de UI Engineer, construyendo sistemas productivos end-to-end
       </p>
     </div>
 
-
-    <div class="row mt-10">
-      <a id="cv"
-        data-tip="Descargar CV"
+    <div class="portfolio-home__links">
+      <a
+        id="cv"
+        class="btn-transparent"
         href="curriculum_2025.pdf"
         download="cv.pdf"
-        class="btn-transparent"
+        data-tip="Descargar CV"
         data-label="Descargar CV"
         data-toast="Descargando CV..."
-        data-type="link">
+        data-type="link"
+        aria-label="Descargar CV">
         <span class="icon-wrapper">
-          <img class="icon-home" src="icons/file-solid-full.svg" alt="CV" />
+          <img class="icon-home" src="icons/file-solid-full.svg" alt="" aria-hidden="true" />
         </span>
       </a>
 
-      <button id="github"
-        data-tip="Ver Git Hub"
+      <button
+        id="github"
         class="btn-transparent"
+        data-tip="Ver GitHub"
         data-label="Ver GitHub"
         data-toast="Redirigiendo a GitHub..."
-        data-type="link">
+        data-type="link"
+        aria-label="Ver GitHub">
         <span class="icon-wrapper">
-          <img class="icon-home" src="icons/github.svg" alt="GitHub" />
+          <img class="icon-home" src="icons/github.svg" alt="" aria-hidden="true" />
         </span>
       </button>
 
-      <button id="linkedin"
-        data-tip="Ver LinkedIn"
+      <button
+        id="linkedin"
         class="btn-transparent"
+        data-tip="Ver LinkedIn"
         data-label="Ver LinkedIn"
         data-toast="Redirigiendo a LinkedIn..."
-        data-type="link">
+        data-type="link"
+        aria-label="Ver LinkedIn">
         <span class="icon-wrapper">
-          <img class="icon-home" src="icons/linkedin.png" alt="LinkedIn" />
+          <img class="icon-home" src="icons/linkedin.png" alt="" aria-hidden="true" />
         </span>
       </button>
 
-      <a href="mailto:brandon@mapachedev.com"
-        data-tip="Enviar email"
+      <a
+        href="mailto:brandon@mapachedev.com"
         class="btn-transparent"
+        data-tip="Enviar email"
         data-label="Enviar correo"
         data-toast="Abriendo correo..."
-        data-type="email">
+        data-type="email"
+        aria-label="Enviar correo">
         <span class="icon-wrapper">
-          <img class="icon-home" src="icons/message_purple.png" alt="Correo" />
+          <img class="icon-home" src="icons/message_purple.png" alt="" aria-hidden="true" />
         </span>
       </a>
 
-      <button id="copy-email-btn"
-        data-tip="Copiar correo"
+      <button
+        id="copy-email-btn"
         class="btn-transparent"
+        data-tip="Copiar correo"
         data-label="Copiar correo"
         data-toast="Correo copiado ✅"
-        data-type="copy">
+        data-type="copy"
+        aria-label="Copiar correo">
         <span class="icon-wrapper">
-          <img class="icon-home" src="icons/open-email.png" alt="Copiar correo" />
+          <img class="icon-home" src="icons/open-email.png" alt="" aria-hidden="true" />
         </span>
       </button>
     </div>
+
   </div>
 </section>
 `;

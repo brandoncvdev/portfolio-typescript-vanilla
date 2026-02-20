@@ -9,6 +9,7 @@
 @import './layout/nav.css';
 @import './layout/carousel.css';
 @import './layout/landing-home.css';
+@import './layout/portfolio-home.css';
 
 /* === Components === */
 @import './components/buttons.css';
@@ -19,6 +20,9 @@
 @import './components/icons.css';
 @import './components/about.css';
 @import './components/skill-cards.css';
+@import './components/theme-toggle.css';
+@import './components/projects.css';
+@import './components/legal.css';
 
 /* === Animations === */
 @import './animations/animations.css';

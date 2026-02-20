@@ -1,9 +1,13 @@
+/* =========================================
+   CAROUSEL — Embla
+   ========================================= */
+
 .carousel {
   position: relative;
   overflow: hidden;
-  border-radius: 1.25rem;
-  background: linear-gradient(180deg, #002335, #04050b);
-  /* width: 100%; */
+  border-radius: var(--radius-xl);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
 }
 
 .carousel__viewport {
@@ -19,26 +23,37 @@
   width: 100%;
 }
 
+/* --- Slide base --- */
 .slide {
   flex: 0 0 100%;
   height: 100%;
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1rem;
+  gap: var(--space-md);
   align-items: start;
-  /* padding: clamp(24px, 5vw, 48px); */
-  padding: clamp(24px, 5vw, 48px) clamp(24px, 5vw, 48px)
-           calc(clamp(24px, 5vw, 48px) + 20px);
+  padding: clamp(var(--space-lg), 5vw, var(--space-2xl))
+           clamp(var(--space-lg), 5vw, var(--space-2xl))
+           calc(clamp(var(--space-lg), 5vw, var(--space-2xl)) + 20px);
   overflow-y: auto;
   scroll-behavior: smooth;
   -webkit-overflow-scrolling: touch;
 }
 
-.slide h1, .slide h2 { margin: .2rem 0; }
-.kpi { display: flex; gap: 1rem; flex-wrap: wrap; }
+.slide h1,
+.slide h2 {
+  margin: 0.2rem 0;
+}
 
+/* --- KPI row --- */
+.kpi {
+  display: flex;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+
+/* --- Mobile --- */
 @media (max-width: 768px) {
   .slide {
-    padding-bottom: calc(72px + 32px); /* barra + margen visual */
+    padding-bottom: calc(72px + var(--space-xl));
   }
 }
