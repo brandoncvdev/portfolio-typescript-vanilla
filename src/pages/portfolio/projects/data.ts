@@ -1,4 +1,6 @@
-export const projects = [
+import { Project } from "./projects";
+
+export const projects: Array<Project> = [
   {
     name: 'Mini Tienda (SaaS multi-tenant)',
     tagline: 'Plataforma offline-first con métricas, roles avanzados y app móvil POS',

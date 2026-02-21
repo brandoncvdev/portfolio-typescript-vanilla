@@ -1,51 +1,43 @@
 import { EmblaCarouselType } from 'embla-carousel';
 import { SkillPathKonva } from './skill-engine-konva';
 
+interface EmblaHooks {
+  disableEmbla: () => void;
+  enableEmbla: () => void;
+}
+
 export class SkillsManager {
-  private cards: HTMLElement[] = [];
   private konvaEngine!: SkillPathKonva;
 
   init(wrapperId: string, embla: EmblaCarouselType) {
     const container = document.getElementById(wrapperId);
+    if (!container) {
+      console.warn(`SkillsManager: contenedor #${wrapperId} no encontrado`);
+      return;
+    }
 
-    this.konvaEngine = new SkillPathKonva(container!, {
+    const hooks: EmblaHooks = {
       disableEmbla: () => embla.reInit({ dragFree: false }),
-      enableEmbla: () => embla.reInit({ dragFree: true }),
-    });
+      enableEmbla:  () => embla.reInit({ dragFree: true }),
+    };
 
-    document.getElementById("zoom-in")!.onclick = () => {
-      this.konvaEngine.zoomIn()
-    };
-    document.getElementById("zoom-out")!.onclick = () => {
-      this.konvaEngine.zoomOut()
-    };
-    document.getElementById("reset-view")!.onclick = () => {
-      this.konvaEngine.resetView();
+    this.konvaEngine = new SkillPathKonva(container, hooks);
+
+    this.bindControl('zoom-in',     () => this.konvaEngine.zoomIn());
+    this.bindControl('zoom-out',    () => this.konvaEngine.zoomOut());
+    this.bindControl('reset-view',  () => this.konvaEngine.resetView());
+  }
+
+  private bindControl(id: string, handler: () => void) {
+    const el = document.getElementById(id);
+    if (el) {
+      el.addEventListener('click', handler);
+    } else {
+      console.warn(`SkillsManager: control #${id} no encontrado`);
     }
   }
 
-  private collapseAll() {
-    this.cards.forEach(card => {
-      console.log('opening card: ', card);
-      
-      card.classList.remove('expanded', 'visible');
-      card.classList.add('collapsed');
-    });
-  }
-
-  private expand(index: number) {
-    this.collapseAll();
-
-    this.cards.forEach((card, i) => {
-      if (i === index || i === index - 1 || i === index + 1) {
-        card.classList.remove('collapsed');
-        card.classList.add('expanded', 'visible');
-      }
-    });
-  }
-
   public openBubble(name: string): void {
-    console.log('opening card: ', name);
-    this.konvaEngine.openBubble(name);
+    this.konvaEngine?.openBubble(name);
   }
 }

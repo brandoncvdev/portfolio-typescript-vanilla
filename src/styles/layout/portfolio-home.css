@@ -1,0 +1,94 @@
+/* =========================================
+   PORTFOLIO HOME — Sección inicio del carousel
+   ========================================= */
+
+.portfolio-home {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: var(--space-lg);
+  padding: var(--space-2xl) var(--space-md);
+  min-height: 100%;
+}
+
+/* --- Avatar --- */
+.portfolio-home__avatar {
+  width: 160px;
+  height: 160px;
+  border-radius: var(--radius-full);
+  object-fit: cover;
+  border: 2px solid var(--color-border-accent);
+  box-shadow: 0 0 32px var(--color-primary-glow);
+  transition: box-shadow var(--transition-base);
+}
+
+.portfolio-home__avatar:hover {
+  box-shadow: 0 0 48px var(--color-primary-glow);
+}
+
+/* --- Texto --- */
+.portfolio-home__intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  max-width: 560px;
+}
+
+.portfolio-home__name {
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  margin: 0;
+  line-height: var(--line-height-tight);
+}
+
+.portfolio-home__role {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+  margin: 0;
+  line-height: var(--line-height-base);
+}
+
+.portfolio-home__stack {
+  font-size: var(--font-size-sm);
+  font-family: var(--font-family-mono);
+  color: var(--color-text-secondary);
+  margin: 0;
+  line-height: var(--line-height-relaxed);
+}
+
+.portfolio-home__bio {
+  font-size: var(--font-size-base);
+  color: var(--color-text-muted);
+  margin: 0;
+  line-height: var(--line-height-relaxed);
+}
+
+/* --- Links de íconos --- */
+.portfolio-home__links {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+}
+
+/* --- Mobile --- */
+@media (max-width: 768px) {
+  .portfolio-home__name {
+    font-size: var(--font-size-2xl);
+  }
+
+  .portfolio-home__role {
+    font-size: var(--font-size-base);
+  }
+
+  .portfolio-home__avatar {
+    width: 120px;
+    height: 120px;
+  }
+}
