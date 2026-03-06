@@ -1,6 +1,4 @@
 import { Router } from 'mapachito';
-import { googleAuthService } from './services/google-auth.service';
-import { routeGuard } from './guard/portfolio';
 
 export class AppNavigator {
   private router: Router;

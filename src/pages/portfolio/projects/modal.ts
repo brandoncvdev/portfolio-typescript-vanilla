@@ -64,8 +64,6 @@ export class ModalCarousel {
   constructor(root: HTMLElement, project: string) {
     this.track = root.querySelector('.carousel-track') as HTMLElement;
     this.items = Array.from(root.querySelectorAll('.carousel-item'));
-    console.log('modal carousel: ', root, this.track, this.items);
-    
 
     root.querySelector('.prev')?.addEventListener('click', () => {
       this.prev();
