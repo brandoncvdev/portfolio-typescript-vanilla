@@ -95,7 +95,7 @@ export class HomeComponent extends Component {
 
         <!-- FOOTER -->
         <footer class="home__footer">
-          <p>© 2025 MapacheDev · Consultoría Técnica</p>
+          <p>© <span data-current-year></span> MapacheDev · Consultoría Técnica</p>
           <nav class="home__legal-links">
             <a href="/#/privacy">Política de Privacidad</a>
             <span aria-hidden="true">·</span>
@@ -113,6 +113,9 @@ export class HomeComponent extends Component {
       section: 'home-mapachedev',
       source: 'initial_load'
     });
+
+    const yearEl = this.el.querySelector<HTMLElement>('[data-current-year]');
+    if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
     this.el.querySelector('#consultar')?.addEventListener('click', () => {
       trackService.track('click', {
@@ -132,7 +135,7 @@ export class HomeComponent extends Component {
         element: 'contact_email',
         label: 'send_email'
       });
-      window.location.href = 'mailto:hola@mapachedev.com';
+      window.location.href = 'mailto:brandon@mapachedev.com';
     });
 
     this.el.querySelector('#cta-final')?.addEventListener('click', () => {
