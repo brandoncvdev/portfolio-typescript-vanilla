@@ -38,19 +38,20 @@ export class ProjectsManager {
 
           setTimeout(() => {
             document
-              .querySelector('.modal-actions a[href][target="_blank"]')
-              ?.addEventListener('click', e => {
-                const isRepo = (e.target as HTMLElement)
-                  .textContent?.toLowerCase().includes('repos');
-                trackService.track('click', {
-                  category: 'portfolio',
-                  section: 'projects',
-                  element: isRepo ? 'project_repo' : 'project_demo',
-                  label: p.name
+              .querySelectorAll<HTMLAnchorElement>('.modal-actions a[href][target="_blank"]')
+              .forEach((link) => {
+                link.addEventListener('click', () => {
+                  const isRepo = link.textContent?.toLowerCase().includes('repos');
+                  trackService.track('click', {
+                    category: 'portfolio',
+                    section: 'projects',
+                    element: isRepo ? 'project_repo' : 'project_demo',
+                    label: p.name
+                  });
                 });
               });
 
-            const carousel = document.querySelector<HTMLElement>('.modal-media-carousel');
+            const carousel = document.querySelector<HTMLElement>('.modal-carousel');
             if (carousel) new ModalCarousel(carousel, p.name);
           }, 0);
         });

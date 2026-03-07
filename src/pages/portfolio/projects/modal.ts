@@ -62,14 +62,14 @@ export class ModalCarousel {
   private index = 0;
 
   constructor(root: HTMLElement, project: string) {
-    this.track = root.querySelector('.carousel-track') as HTMLElement;
-    this.items = Array.from(root.querySelectorAll('.carousel-item'));
+    this.track = root.querySelector('.modal-carousel__track') as HTMLElement;
+    this.items = Array.from(root.querySelectorAll('.modal-carousel__item'));
 
-    root.querySelector('.prev')?.addEventListener('click', () => {
+    root.querySelector('.modal-carousel__btn--prev')?.addEventListener('click', () => {
       this.prev();
       this.trackNav('prev', project);
     });
-    root.querySelector('.next')?.addEventListener('click', () => {
+    root.querySelector('.modal-carousel__btn--next')?.addEventListener('click', () => {
       this.next()
       this.trackNav('next', project);
     });
@@ -80,38 +80,71 @@ export class ModalCarousel {
   }
 
   private enableZoomAndFullscreen(root: HTMLElement, project: string) {
-    const mediaEl = root.querySelector('.carousel-item img, .carousel-item video') as HTMLElement;
-
-    if (!mediaEl) return;
+    const mediaEls = Array.from(
+      root.querySelectorAll<HTMLElement>('.modal-carousel__item img, .modal-carousel__item video')
+    );
+    if (!mediaEls.length) return;
 
     let zoom = 1;
     let isFullscreen = false;
     let startX = 0, startY = 0;
     let lastX = 0, lastY = 0;
+    let activeMediaEl: HTMLElement | null = null;
+
+    const getCurrentMediaEl = (): HTMLElement | null => {
+      const currentItem = this.items[this.index];
+      if (!currentItem) return null;
+      return currentItem.querySelector<HTMLElement>('img, video');
+    };
+
+    const resolveActiveMediaEl = (): HTMLElement | null => {
+      return activeMediaEl ?? getCurrentMediaEl();
+    };
+
+    const applyTransform = () => {
+      const mediaEl = resolveActiveMediaEl();
+      if (!mediaEl) return;
+      mediaEl.style.transform = `scale(${zoom}) translate(${lastX}px, ${lastY}px)`;
+    };
+
+    const resetTransform = () => {
+      zoom = 1;
+      lastX = 0;
+      lastY = 0;
+      mediaEls.forEach((el) => {
+        el.style.transform = 'scale(1) translate(0, 0)';
+      });
+    };
 
     // 1️⃣ Click simple → entrar a fullscreen
-    mediaEl.addEventListener('click', () => {
-      if (!isFullscreen) {
-        this.enterFullscreen(root);
-        
-        trackService.track('open', {
-          category: 'portfolio',
-          section: 'projects',
-          element: 'project_media_viewer',
-          label: project
-        });
-        
-        isFullscreen = true;
-        return;
-      }
+    mediaEls.forEach((mediaEl) => {
+      mediaEl.addEventListener('click', () => {
+        activeMediaEl = mediaEl;
+
+        if (!isFullscreen) {
+          this.enterFullscreen(root);
+
+          trackService.track('open', {
+            category: 'portfolio',
+            section: 'projects',
+            element: 'project_media_viewer',
+            label: project
+          });
+
+          isFullscreen = true;
+        }
+      });
     });
 
     // 2️⃣ Doble click → zoom toggle
-    mediaEl.addEventListener('dblclick', (e) => {
-      e.preventDefault();
+    mediaEls.forEach((mediaEl) => {
+      mediaEl.addEventListener('dblclick', (e) => {
+        e.preventDefault();
+        activeMediaEl = mediaEl;
 
-      zoom = zoom === 1 ? 2 : 1;
-      mediaEl.style.transform = `scale(${zoom}) translate(${lastX}px, ${lastY}px)`;
+        zoom = zoom === 1 ? 2 : 1;
+        applyTransform();
+      });
     });
 
     // 3️⃣ Scroll wheel → zoom
@@ -123,38 +156,40 @@ export class ModalCarousel {
       zoom += e.deltaY < 0 ? 0.25 : -0.25;
       zoom = Math.max(1, Math.min(3, zoom));
 
-      mediaEl.style.transform = `scale(${zoom}) translate(${lastX}px, ${lastY}px)`;
+      applyTransform();
     });
 
     // 4️⃣ Drag to move image when zoomed
-    mediaEl.addEventListener('mousedown', (e) => {
-      if (zoom === 1) return;
+    mediaEls.forEach((mediaEl) => {
+      mediaEl.addEventListener('mousedown', (e) => {
+        activeMediaEl = mediaEl;
+        if (zoom === 1) return;
 
-      startX = e.clientX - lastX;
-      startY = e.clientY - lastY;
+        startX = e.clientX - lastX;
+        startY = e.clientY - lastY;
 
-      const move = (ev: MouseEvent) => {
-        lastX = ev.clientX - startX;
-        lastY = ev.clientY - startY;
-        mediaEl.style.transform = `scale(${zoom}) translate(${lastX}px, ${lastY}px)`;
-      };
+        const move = (ev: MouseEvent) => {
+          lastX = ev.clientX - startX;
+          lastY = ev.clientY - startY;
+          applyTransform();
+        };
 
-      const stop = () => {
-        window.removeEventListener('mousemove', move);
-        window.removeEventListener('mouseup', stop);
-      };
+        const stop = () => {
+          window.removeEventListener('mousemove', move);
+          window.removeEventListener('mouseup', stop);
+        };
 
-      window.addEventListener('mousemove', move);
-      window.addEventListener('mouseup', stop);
+        window.addEventListener('mousemove', move);
+        window.addEventListener('mouseup', stop);
+      });
     });
 
     // 5️⃣ Reset al salir de fullscreen
     document.addEventListener('fullscreenchange', () => {
       if (!document.fullscreenElement) {
         isFullscreen = false;
-        zoom = 1;
-        lastX = lastY = 0;
-        mediaEl.style.transform = 'scale(1) translate(0, 0)';
+        activeMediaEl = null;
+        resetTransform();
       }
     });
   }
