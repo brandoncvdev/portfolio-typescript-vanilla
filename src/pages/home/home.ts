@@ -62,6 +62,9 @@ export class HomeComponent extends Component {
                 Enviar Mensaje
               </button>
             </div>
+            <a class="home__portfolio-link" id="ver-portafolio" href="/portfolio">
+              ¿Buscas mi perfil como desarrollador? Ver mi portafolio →
+            </a>
           </div>
         </section>
 
@@ -136,6 +139,16 @@ export class HomeComponent extends Component {
         label: 'send_email'
       });
       window.location.href = 'mailto:brandon@mapachedev.com';
+    });
+
+    this.el.querySelector('#ver-portafolio')?.addEventListener('click', () => {
+      trackService.track('click', {
+        category: 'mapachedev',
+        section: 'home-mapachedev',
+        element: 'portfolio_link',
+        label: 'go_to_portfolio',
+        source: 'hero'
+      });
     });
 
     this.el.querySelector('#cta-final')?.addEventListener('click', () => {

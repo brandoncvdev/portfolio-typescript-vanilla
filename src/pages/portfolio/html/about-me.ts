@@ -22,7 +22,7 @@ export const aboutHTML = `
       <p>
         Mi fortaleza está en combinar creatividad visual con rigor técnico: disfruto diseñar y
         desarrollar componentes UI que resuelven problemas complejos — dashboards dinámicos,
-        métricas en tiempo real, carouseles avanzados o experiencias tipo historias —
+        métricas en tiempo real, carruseles avanzados o experiencias tipo historias —
         siempre manteniendo código limpio, modular y escalable.
       </p>
       <p>

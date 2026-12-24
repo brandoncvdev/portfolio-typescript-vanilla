@@ -19,7 +19,10 @@ export const skillsHTML = `
       <div id="skills-bubbles">
         <div class="bubble frontend" data-skill="frontend">
           <ul>
-            <li>Angular (arquitectura modular, Signals, RxJS)</li>
+            <li>Angular de la v6 a la v20 (arquitectura modular, Signals, RxJS)</li>
+            <li>Estado con NgRx + Signals</li>
+            <li>Angular Material · Tailwind · Bootstrap</li>
+            <li>Pruebas unitarias con Vitest y Jest</li>
             <li>Ionic (móvil & web · Capacitor · Android builds)</li>
             <li>TypeScript + Vanilla JS</li>
             <li>UI avanzada (sliders, stories, dashboards)</li>

@@ -18,7 +18,7 @@ export const homeHTML = `
       </h2>
 
       <p class="portfolio-home__stack">
-        Angular · Ionic · Go · NestJS · Postgres · Docker · UI avanzada y animaciones
+        Angular (v6 a v20) · Signals · NgRx · RxJS · TypeScript · Ionic · Go · NestJS · Postgres · Docker
       </p>
 
       <p class="portfolio-home__bio">
@@ -40,6 +40,7 @@ export const homeHTML = `
         <span class="icon-wrapper">
           <img class="icon-home" src="icons/file-solid-full.svg" alt="" aria-hidden="true" />
         </span>
+        <span class="portfolio-home__link-label" aria-hidden="true">CV</span>
       </a>
 
       <button
@@ -53,6 +54,7 @@ export const homeHTML = `
         <span class="icon-wrapper">
           <img class="icon-home" src="icons/github.svg" alt="" aria-hidden="true" />
         </span>
+        <span class="portfolio-home__link-label" aria-hidden="true">GitHub</span>
       </button>
 
       <button
@@ -66,6 +68,7 @@ export const homeHTML = `
         <span class="icon-wrapper">
           <img class="icon-home" src="icons/linkedin.png" alt="" aria-hidden="true" />
         </span>
+        <span class="portfolio-home__link-label" aria-hidden="true">LinkedIn</span>
       </button>
 
       <a
@@ -79,6 +82,7 @@ export const homeHTML = `
         <span class="icon-wrapper">
           <img class="icon-home" src="icons/message_purple.png" alt="" aria-hidden="true" />
         </span>
+        <span class="portfolio-home__link-label" aria-hidden="true">Correo</span>
       </a>
 
       <button
@@ -92,6 +96,7 @@ export const homeHTML = `
         <span class="icon-wrapper">
           <img class="icon-home" src="icons/open-email.png" alt="" aria-hidden="true" />
         </span>
+        <span class="portfolio-home__link-label" aria-hidden="true">Copiar correo</span>
       </button>
     </div>
 

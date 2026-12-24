@@ -74,6 +74,20 @@
   margin-top: var(--space-sm);
 }
 
+.home__portfolio-link {
+  margin-top: var(--space-md);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  text-decoration: underline;
+  text-underline-offset: var(--space-xs);
+  transition: color var(--transition-fast);
+}
+
+.home__portfolio-link:hover,
+.home__portfolio-link:focus-visible {
+  color: var(--color-primary);
+}
+
 /* =========================================
    VALUE
    ========================================= */

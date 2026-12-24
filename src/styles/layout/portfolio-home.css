@@ -92,3 +92,8 @@
     height: 120px;
   }
 }
+/* --- Texto visible junto a cada icono de enlace --- */
+.portfolio-home__link-label {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
