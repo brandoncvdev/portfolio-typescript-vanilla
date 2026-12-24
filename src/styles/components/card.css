@@ -105,3 +105,14 @@
     font-size: var(--font-size-base);
   }
 }
+/* --- La tarjeta abre el detalle del proyecto --- */
+.card {
+  cursor: pointer;
+}
+
+.card__more {
+  margin-top: auto;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-primary);
+}

@@ -13,5 +13,6 @@ export const createProjectCard = (p: Project): string => `
       ${p.role   ? `<p class="card__role">${p.role}</p>`     : ''}
       ${p.status ? `<span class="card__status">${p.status}</span>` : ''}
     </div>
+    <span class="card__more" aria-hidden="true">${p.media?.length ? 'Ver detalles y capturas →' : 'Ver detalles →'}</span>
   </article>
 `;

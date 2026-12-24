@@ -71,18 +71,19 @@ export class ProjectsManager {
       ?.map(s => `<li>${s}</li>`)
       .join('') ?? '';
 
+    // Sin enlace no se muestra el botón: un botón deshabilitado se lee como "roto".
     const btnLive = p.links?.live
       ? `<a class="btn btn--primary" href="${p.links.live}" target="_blank">Demo</a>`
-      : `<a class="btn btn--primary is-disabled" aria-disabled="true" tabindex="-1">Demo</a>`;
+      : '';
 
     const btnRepo = p.links?.repo
       ? `<a class="btn btn--secondary" href="${p.links.repo}" target="_blank">Repositorio</a>`
-      : `<a class="btn btn--secondary is-disabled" aria-disabled="true" tabindex="-1">Repositorio</a>`;
+      : '';
 
     const media = p.media?.map(m => `
       <div class="modal-carousel__item">
         ${m.endsWith('.mp4')
-          ? `<video controls src="${m}"></video>`
+          ? `<video controls playsinline preload="metadata" poster="${m.replace(/\.mp4$/, '.jpg')}" src="${m}"></video>`
           : `<img src="${m}" alt="${p.name}" />`
         }
       </div>
@@ -127,10 +128,12 @@ export class ProjectsManager {
         </div>
       ` : ''}
 
-      <div class="modal-actions">
-        ${btnLive}
-        ${btnRepo}
-      </div>
+      ${btnLive || btnRepo ? `
+        <div class="modal-actions">
+          ${btnLive}
+          ${btnRepo}
+        </div>
+      ` : ''}
     `;
   }
 }
