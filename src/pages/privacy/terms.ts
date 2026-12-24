@@ -6,6 +6,7 @@ export class TermsComponent extends Component {
     this.setHTML(`
       <div class="legal-page">
         <section class="legal">
+          <a class="legal__back" id="legal-back" href="/home">← Volver al inicio</a>
           <h1>Condiciones del Servicio</h1>
           <p><strong>Última actualización:</strong> 16 de diciembre de 2025</p>
 
@@ -75,6 +76,17 @@ export class TermsComponent extends Component {
   }
 
   onMount() {
+    const back = this.el.querySelector<HTMLAnchorElement>('#legal-back');
+    back?.addEventListener('click', () => {
+      trackService.track('click', {
+        category: 'mapachedev',
+        section: 'terms',
+        element: 'back_link',
+        label: 'go_to_home',
+        source: 'legal'
+      });
+    });
+
     trackService.track('section_view', {
       category: 'mapachedev',
       section: 'terms',
