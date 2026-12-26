@@ -116,6 +116,32 @@ export const projects: Array<Project> = [
     links: {},
     status: 'MVP funcional',
   },
+  {
+    name: 'hawico · Inventario de hardware en Windows',
+    tagline: 'Levantar el inventario de cada equipo con un doble clic y consolidarlo en un solo Excel',
+    stack: ['PowerShell 5.1', 'WMI / CIM', 'Pester', 'ImportExcel', 'JSON', 'HTML'],
+    role: 'Autor · Desarrollo de herramientas internas',
+    desc: `
+      Recolector portátil que corre desde una USB en equipos con Windows 10 y 11, junta el
+      hardware, la red, la seguridad y la salud de cada máquina, y genera un reporte por equipo
+      más un libro de Excel consolidado para toda la organización.
+    `,
+    context: `
+      Hacía falta inventariar muchos equipos de distintas áreas sin instalar nada en ellos y
+      entregar los datos en el formato de Excel que ya usaba la organización, evitando la captura a mano.
+    `,
+    solution: [
+      'Lanzadores .cmd que piden permisos de administrador y no cierran la ventana si algo falla',
+      'Inventario rápido o completo: CPU, RAM, discos, red, TPM, Secure Boot, BitLocker y periféricos',
+      'Salud de discos con datos SMART y hallazgos con recomendación',
+      'Reporte HTML y JSON por equipo, y un Excel consolidado con el formato institucional',
+      'Menú de administración que importa registros, detecta equipos repetidos y marca lo que hay que revisar',
+      'Catálogo de áreas configurable por organización y pruebas automatizadas con Pester',
+    ],
+    media: [],
+    links: { repo: 'https://github.com/brandoncvdev/hawico' },
+    status: 'Probado en equipos reales',
+  },
 
   {
     name: 'Mapachito (Micro-framework JS)',
