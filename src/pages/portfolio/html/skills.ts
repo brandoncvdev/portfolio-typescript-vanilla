@@ -107,7 +107,7 @@ export const skillsHTML = `
         <ul>
           <li>Desarrollo con agentes: Claude Code y Codex</li>
           <li>Desarrollo guiado por especificaciones</li>
-          <li>Servidores MCP (Model Context Protocol)</li>
+          <li>Uso de servidores MCP (Context7, Angular CLI) para documentación actualizada</li>
           <li>Modelos locales: Llama (Meta) con Ollama en entornos propios</li>
           <li>IA privada, sin enviar datos a servicios externos</li>
           <li>IA como acelerador diario: código, tests y documentación</li>

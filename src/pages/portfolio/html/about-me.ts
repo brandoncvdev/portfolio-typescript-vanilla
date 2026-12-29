@@ -27,7 +27,8 @@ export const aboutHTML = `
       </p>
       <p>
         Desarrollo con agentes de IA (Claude Code, Codex) en un flujo guiado por especificaciones:
-        especificación, implementación y revisión. He construido servidores MCP y he desplegado
+        especificación, implementación y revisión. Conecto los agentes a documentación actualizada con servidores
+        MCP (Context7, Angular CLI) y he desplegado
         modelos Llama con Ollama en infraestructura propia, sin depender de APIs externas.
       </p>
       <p>

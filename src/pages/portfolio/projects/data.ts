@@ -136,22 +136,6 @@ export const projects: Array<Project> = [
     links: {},
   },
   {
-    name: 'Servidor MCP para diseño de UI',
-    tagline: 'Conecta asistentes de IA con un modelo especializado en diseño de interfaces',
-    stack: ['Node.js', 'Model Context Protocol'],
-    role: 'Autor',
-    desc: `
-      Servidor de código abierto que implementa el Model Context Protocol (MCP) para que
-      asistentes de IA puedan consultar a un modelo especializado en diseño de interfaces.
-    `,
-    solution: [
-      'Implementación del protocolo MCP sobre Node.js',
-    ],
-    media: [],
-    links: {},
-    status: 'Código abierto',
-  },
-  {
     name: 'hawico · Inventario de hardware en Windows',
     tagline: 'Levantar el inventario de cada equipo con un doble clic y consolidarlo en un solo Excel',
     stack: ['PowerShell 5.1', 'WMI / CIM', 'Pester', 'ImportExcel', 'JSON', 'HTML'],
