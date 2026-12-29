@@ -14,7 +14,7 @@
   opacity: 0;
   pointer-events: none;
   transition: opacity var(--transition-base);
-  z-index: 999;
+  z-index: 1500; /* por encima de los botones flotantes (1000), debajo de los toasts (2000) */
 }
 
 .modal-backdrop.active {
@@ -36,19 +36,49 @@
   overflow-y: auto;
 }
 
+/* Botón cerrar: vive dentro del header sticky (lo mueve Modal.open) */
 .modal .close {
   position: absolute;
   top: var(--space-md);
-  right: var(--space-lg);
-  color: var(--color-text-secondary);
+  right: var(--space-md);
+  width: calc(var(--space-xl) + var(--space-sm));
+  height: calc(var(--space-xl) + var(--space-sm));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: var(--color-surface-hover);
+  border: 1px solid var(--color-border-accent);
+  border-radius: var(--radius-full);
+  color: var(--color-text-primary);
   font-size: var(--font-size-xl);
+  line-height: 1;
   cursor: pointer;
-  transition: color var(--transition-fast);
+  box-shadow: var(--shadow-sm);
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
   z-index: 20;
 }
 
-.modal .close:hover {
-  color: var(--color-text-primary);
+.modal .close:hover,
+.modal .close:focus-visible {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-bg);
+}
+
+.modal .close:focus-visible {
+  outline: 2px solid var(--color-primary-glow);
+  outline-offset: 2px;
+}
+
+.modal-header--with-close .close {
+  position: static;
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: start;
 }
 
 /* --- Header sticky --- */
@@ -60,6 +90,12 @@
   border-bottom: 1px solid var(--color-border);
   backdrop-filter: blur(8px);
   padding: var(--space-lg) var(--space-xl) var(--space-md);
+}
+
+.modal-header--with-close {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: var(--space-md);
 }
 
 .modal-header__title {
@@ -197,6 +233,91 @@
 
 .modal-carousel__btn--prev { left: var(--space-sm); }
 .modal-carousel__btn--next { right: var(--space-sm); }
+
+/* Video: botón de reproducción superpuesto que indica el estado */
+.modal-carousel__item--video {
+  position: relative;
+}
+
+.modal-carousel__play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: var(--space-2xl);
+  height: var(--space-2xl);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-primary);
+  border: 1px solid var(--color-text-primary);
+  border-radius: var(--radius-full);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-base);
+  cursor: pointer;
+  box-shadow: 0 0 0 var(--space-xs) var(--color-primary-glow), var(--shadow-lg);
+  z-index: 5;
+  transition:
+    opacity var(--transition-fast),
+    transform var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.modal-carousel__play:hover,
+.modal-carousel__play:focus-visible {
+  background: var(--color-primary-hover);
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+/* Mientras se reproduce: mismo tamaño y posición, algo translúcido para dejar ver el video */
+.modal-carousel__item--video.is-playing .modal-carousel__play {
+  opacity: 0.6;
+}
+
+.modal-carousel__item--video.is-playing .modal-carousel__play:hover,
+.modal-carousel__item--video.is-playing .modal-carousel__play:focus-visible {
+  opacity: 1;
+}
+
+/* Botón de pantalla completa / salir */
+.modal-carousel__fullscreen {
+  position: absolute;
+  top: var(--space-sm);
+  right: var(--space-sm);
+  min-width: var(--space-2xl);
+  height: var(--space-2xl);
+  padding: 0 var(--space-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-accent);
+  border-radius: var(--radius-md);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  box-shadow: var(--shadow-md);
+  z-index: 15;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.modal-carousel__fullscreen:hover,
+.modal-carousel__fullscreen:focus-visible {
+  background: var(--color-surface-hover);
+  border-color: var(--color-primary);
+}
+
+.modal-carousel.is-fullscreen .modal-carousel__fullscreen {
+  top: var(--space-md);
+  right: var(--space-md);
+  height: calc(var(--space-xl) + var(--space-md));
+  padding: 0 var(--space-md);
+  font-size: var(--font-size-base);
+}
 
 /* Fullscreen */
 .modal-carousel:fullscreen {

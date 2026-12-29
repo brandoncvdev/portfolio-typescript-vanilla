@@ -6,6 +6,16 @@ interface FullscreenFix extends HTMLElement {
   msRequestFullscreen?: () => void;
 }
 
+interface FullscreenDoc extends Document {
+  webkitFullscreenElement?: Element | null;
+  webkitExitFullscreen?: () => void;
+}
+
+// iOS Safari solo permite pantalla completa sobre el <video>, no sobre un contenedor.
+interface IOSVideo extends HTMLVideoElement {
+  webkitEnterFullscreen?: () => void;
+}
+
 export class Modal {
   private backdrop: HTMLElement;
 
@@ -24,17 +34,32 @@ export class Modal {
     this.backdrop.addEventListener('click', (e) => {
       if (e.target === this.backdrop) this.close();
     });
+
+    // Escape cierra el modal (si no se está en pantalla completa, que ya usa Escape para salir)
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || document.fullscreenElement) return;
+      if (this.backdrop.classList.contains('active')) this.close();
+    });
   }
 
   open(content: string) {
     this.backdrop.innerHTML = `
-      <div class="modal active">
-        <button class="close" aria-label="Cerrar">&times;</button>
+      <div class="modal active" role="dialog" aria-modal="true">
+        <button class="close" type="button" aria-label="Cerrar">&times;</button>
         ${content}
       </div>
     `;
     this.backdrop.classList.add('active');
-    this.backdrop.querySelector('.close')?.addEventListener('click', () => this.close());
+
+    // El botón vive en el header fijo para que siga visible al hacer scroll
+    const closeBtn = this.backdrop.querySelector<HTMLButtonElement>('.close');
+    const header = this.backdrop.querySelector<HTMLElement>('.modal-header');
+    if (closeBtn && header) {
+      header.classList.add('modal-header--with-close');
+      header.appendChild(closeBtn);
+    }
+    closeBtn?.addEventListener('click', () => this.close());
+    closeBtn?.focus();
 
     // animación de entrada
     const modal = this.backdrop.querySelector('.modal');
@@ -46,6 +71,8 @@ export class Modal {
   close() {
     const modal = this.backdrop.querySelector('.modal');
     if (!modal) return;
+
+    modal.querySelectorAll('video').forEach((v) => v.pause());
 
     // animación de salida
     animate(modal, { opacity: [1, 0], transform: ['scale(1)', 'scale(0.95)'] }, { duration: 0.2 })
@@ -75,8 +102,48 @@ export class ModalCarousel {
     });
 
     this.enableZoomAndFullscreen(root, project);
+    this.enableVideoControls(root, project);
+    // El foco en un botón puede desplazar el contenedor aunque tenga overflow hidden;
+    // la posición la controla solo el transform del track.
+    root.addEventListener('scroll', () => { root.scrollLeft = 0; });
     this.update();
     this.enableDrag(root);
+  }
+
+  private enableVideoControls(root: HTMLElement, project: string) {
+    root.querySelectorAll<HTMLElement>('.modal-carousel__item--video').forEach((item) => {
+      const video = item.querySelector('video');
+      const btn = item.querySelector<HTMLButtonElement>('.modal-carousel__play');
+      if (!video || !btn) return;
+
+      const sync = () => {
+        const playing = !video.paused && !video.ended;
+        item.classList.toggle('is-playing', playing);
+        btn.textContent = playing ? '❚❚' : '▶';
+        btn.setAttribute('aria-label', playing ? 'Pausar video' : 'Reproducir video');
+      };
+
+      btn.addEventListener('mousedown', (e) => e.stopPropagation());
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (video.paused || video.ended) {
+          video.play();
+          trackService.track('click', {
+            category: 'portfolio',
+            section: 'projects',
+            element: 'project_video_play',
+            label: project
+          });
+        } else {
+          video.pause();
+        }
+      });
+
+      video.addEventListener('play', sync);
+      video.addEventListener('pause', sync);
+      video.addEventListener('ended', sync);
+      sync();
+    });
   }
 
   private enableZoomAndFullscreen(root: HTMLElement, project: string) {
@@ -116,25 +183,32 @@ export class ModalCarousel {
       });
     };
 
-    // 1️⃣ Click simple → entrar a fullscreen
-    mediaEls.forEach((mediaEl) => {
-      mediaEl.addEventListener('click', () => {
-        activeMediaEl = mediaEl;
+    const fsBtn = root.querySelector<HTMLButtonElement>('.modal-carousel__fullscreen');
 
-        if (!isFullscreen) {
-          this.enterFullscreen(root);
-
-          trackService.track('open', {
-            category: 'portfolio',
-            section: 'projects',
-            element: 'project_media_viewer',
-            label: project
-          });
-
-          isFullscreen = true;
-        }
+    const open = (mediaEl: HTMLElement | null) => {
+      activeMediaEl = mediaEl;
+      if (isFullscreen) return;
+      this.enterFullscreen(root, getCurrentMediaEl());
+      trackService.track('open', {
+        category: 'portfolio',
+        section: 'projects',
+        element: 'project_media_viewer',
+        label: project
       });
+    };
+
+    // 1️⃣ Botón explícito para entrar y salir de pantalla completa
+    fsBtn?.addEventListener('mousedown', (e) => e.stopPropagation());
+    fsBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (isFullscreen) this.exitFullscreen();
+      else open(getCurrentMediaEl());
     });
+
+    // Click en una imagen también abre la pantalla completa (los videos usan su botón de play)
+    mediaEls
+      .filter((el) => el.tagName === 'IMG')
+      .forEach((mediaEl) => mediaEl.addEventListener('click', () => open(mediaEl)));
 
     // 2️⃣ Doble click → zoom toggle
     mediaEls.forEach((mediaEl) => {
@@ -184,27 +258,47 @@ export class ModalCarousel {
       });
     });
 
-    // 5️⃣ Reset al salir de fullscreen
-    document.addEventListener('fullscreenchange', () => {
-      if (!document.fullscreenElement) {
-        isFullscreen = false;
+    // 5️⃣ Estado del botón y reset al entrar/salir de fullscreen (también con Escape)
+    const onChange = () => {
+      const doc = document as FullscreenDoc;
+      isFullscreen = (doc.fullscreenElement ?? doc.webkitFullscreenElement) === root;
+      root.classList.toggle('is-fullscreen', isFullscreen);
+      if (fsBtn) {
+        fsBtn.textContent = isFullscreen ? '✕ Salir' : '⛶';
+        fsBtn.setAttribute('aria-label', isFullscreen ? 'Salir de pantalla completa' : 'Ver en pantalla completa');
+      }
+      if (!isFullscreen) {
         activeMediaEl = null;
         resetTransform();
       }
-    });
+    };
+    root.addEventListener('fullscreenchange', onChange);
+    root.addEventListener('webkitfullscreenchange', onChange);
   }
 
-  private enterFullscreen(root: HTMLElement) {
+  private enterFullscreen(root: HTMLElement, current: HTMLElement | null) {
     const el = root as FullscreenFix;
 
     if (el.requestFullscreen) el.requestFullscreen();
     else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
     else if (el.msRequestFullscreen) el.msRequestFullscreen();
+    else if (current instanceof HTMLVideoElement) (current as IOSVideo).webkitEnterFullscreen?.();
+  }
+
+  private exitFullscreen() {
+    const doc = document as FullscreenDoc;
+    if (doc.exitFullscreen) doc.exitFullscreen();
+    else doc.webkitExitFullscreen?.();
   }
 
   private update() {
     const offset = this.index * -100;
     this.track.style.transform = `translateX(${offset}%)`;
+
+    // Un video fuera de vista no debe seguir sonando
+    this.items.forEach((item, i) => {
+      if (i !== this.index) item.querySelector('video')?.pause();
+    });
   }
 
   private next() {
@@ -229,6 +323,8 @@ export class ModalCarousel {
     });
 
     root.addEventListener('mouseup', (e) => {
+      // Sin mousedown previo en el carrusel (p. ej. en un botón) no hay arrastre
+      if (!pressed) return;
       pressed = false;
       const dx = e.clientX - startX;
       if (dx > 40) this.prev();

@@ -80,14 +80,19 @@ export class ProjectsManager {
       ? `<a class="btn btn--secondary" href="${p.links.repo}" target="_blank">Repositorio</a>`
       : '';
 
-    const media = p.media?.map(m => `
-      <div class="modal-carousel__item">
-        ${m.endsWith('.mp4')
-          ? `<video controls playsinline preload="metadata" poster="${m.replace(/\.mp4$/, '.jpg')}" src="${m}"></video>`
-          : `<img src="${m}" alt="${p.name}" />`
-        }
-      </div>
-    `).join('') ?? '';
+    const media = p.media?.map(m => m.endsWith('.mp4')
+      ? `
+        <div class="modal-carousel__item modal-carousel__item--video">
+          <video controls controlslist="nofullscreen" playsinline preload="metadata" poster="${m.replace(/\.mp4$/, '.jpg')}" src="${m}"></video>
+          <button class="modal-carousel__play" type="button" aria-label="Reproducir video">▶</button>
+        </div>
+      `
+      : `
+        <div class="modal-carousel__item">
+          <img src="${m}" alt="${p.name}" />
+        </div>
+      `
+    ).join('') ?? '';
 
     return `
       <header class="modal-header">
@@ -123,8 +128,9 @@ export class ProjectsManager {
       ${media ? `
         <div class="modal-carousel">
           <div class="modal-carousel__track">${media}</div>
-          <button class="modal-carousel__btn modal-carousel__btn--prev">‹</button>
-          <button class="modal-carousel__btn modal-carousel__btn--next">›</button>
+          <button class="modal-carousel__btn modal-carousel__btn--prev" type="button" aria-label="Anterior">‹</button>
+          <button class="modal-carousel__btn modal-carousel__btn--next" type="button" aria-label="Siguiente">›</button>
+          <button class="modal-carousel__fullscreen" type="button" aria-label="Ver en pantalla completa">⛶</button>
         </div>
       ` : ''}
 
