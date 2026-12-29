@@ -21,6 +21,7 @@ export const skillsHTML = `
           <ul>
             <li>Angular de la v6 a la v20 (arquitectura modular, Signals, RxJS)</li>
             <li>Estado con NgRx + Signals</li>
+            <li>React · TanStack</li>
             <li>Angular Material · Tailwind · Bootstrap</li>
             <li>Pruebas unitarias con Vitest y Jest</li>
             <li>Ionic (móvil & web · Capacitor · Android builds)</li>
@@ -36,13 +37,13 @@ export const skillsHTML = `
         <div class="bubble backend" data-skill="backend" >
           <ul>
             <li>Go (Fiber · middlewares · arquitectura limpia)</li>
-            <li>NestJS (módulos, guards, interceptors)</li>
-            <li>Express APIs ligeras</li>
+            <li>Node.js · APIs REST · contratos OpenAPI</li>
+            <li>Python · OR-Tools (optimización de rutas)</li>
             <li>JWT · refresh tokens · RBAC</li>
             <li>Multi-tenant · aislamiento de clientes</li>
             <li>REST · WebSockets</li>
             <li>Validación · sanitización · seguridad</li>
-            <li>Postgres (migraciones, índices, triggers)</li>
+            <li>Postgres (migraciones, índices, triggers) · PostGIS</li>
             <li>RLS · multiclient isolation</li>
             <li>Modelado relacional escalable</li>
             <li>Consultas optimizadas · vistas</li>
@@ -90,6 +91,7 @@ export const skillsHTML = `
         <div class="bubble mobile" data-skill="mobile">
           <ul>
             <li>Apps nativas con Flutter (Bluetooth nativo, GPS)</li>
+            <li>Firmware ESP32 para impresión térmica por Bluetooth</li>
             <li>Apps híbridas con Ionic + Angular</li>
             <li>Capacitor Plugins (cámara, archivos, sensores, BLE/Serial)</li>
             <li>Builds Android (firmas, keystore, splash/screens, optimización)</li>
@@ -103,6 +105,9 @@ export const skillsHTML = `
   
       <div class="bubble ia" data-skill="ai-llms">
         <ul>
+          <li>Desarrollo con agentes: Claude Code y Codex</li>
+          <li>Desarrollo guiado por especificaciones</li>
+          <li>Servidores MCP (Model Context Protocol)</li>
           <li>Modelos locales: Llama (Meta) con Ollama en entornos propios</li>
           <li>IA privada, sin enviar datos a servicios externos</li>
           <li>IA como acelerador diario: código, tests y documentación</li>

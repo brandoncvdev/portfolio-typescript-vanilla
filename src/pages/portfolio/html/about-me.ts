@@ -10,22 +10,25 @@ export const aboutHTML = `
     <div class="about__body">
       <p>
         Desarrollador Full Stack con más de seis años de experiencia. En el frontend trabajo con
-        Angular y TypeScript (Signals, NgRx, RxJS); en el backend con Go (Fiber) y NestJS, sobre
-        PostgreSQL y Redis; y despliego con Docker, Nginx y pipelines de CI/CD.
+        Angular (Signals, NgRx, RxJS) y React (TanStack); en el backend con Go (Fiber) y Node.js,
+        sobre PostgreSQL; y despliego con Docker, Nginx, Cloudflare y pipelines de CI/CD.
       </p>
       <p>
         He diseñado sistemas multi-tenant con aislamiento por Row Level Security en PostgreSQL,
-        apps offline-first que sincronizan con el servidor al recuperar la conexión, y un sistema
-        de analítica propio con API en Go, agregaciones SQL, tokens internos y rate limiting.
+        apps offline-first que sincronizan con el servidor al recuperar la conexión, APIs
+        documentadas con contratos OpenAPI y tipos generados para el frontend, y motores de rutas
+        en Python con OR-Tools y PostGIS.
       </p>
       <p>
         En móvil uso Ionic con Capacitor, y Flutter cuando el proyecto necesita acceso nativo al
-        hardware, como Bluetooth o GPS. También he construido servicios serverless en Cloudflare
-        Workers y herramientas de automatización con PowerShell y n8n.
+        hardware, como Bluetooth o GPS, e integro dispositivos con firmware propio en ESP32.
+        También he construido servicios serverless en Cloudflare Workers y bots sobre las APIs
+        de Telegram y WhatsApp.
       </p>
       <p>
-        Integro IA en mi flujo de desarrollo para generar y revisar código, depurar y documentar,
-        y he desplegado modelos Llama con Ollama en infraestructura propia, sin depender de APIs externas.
+        Desarrollo con agentes de IA (Claude Code, Codex) en un flujo guiado por especificaciones:
+        especificación, implementación y revisión. He construido servidores MCP y he desplegado
+        modelos Llama con Ollama en infraestructura propia, sin depender de APIs externas.
       </p>
       <p>
         Mi foco actual es la <strong>arquitectura de software</strong>: definir patrones, separar

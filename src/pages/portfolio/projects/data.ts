@@ -2,11 +2,11 @@ import { Project } from "./projects";
 
 export const projects: Array<Project> = [
   {
-    name: 'Mini Tienda (SaaS multi-tenant)',
-    tagline: 'POS en producción: unos 200 tickets al día y un año sin caídas',
+    name: 'Mini Tienda · Inventariou (SaaS multi-tenant)',
+    tagline: 'POS en producción: unos 200 tickets al día y más de un año sin caídas',
     stack: [
       'Angular', 'Ionic', 'Go', 'Fiber', 'Postgres', 
-      'Docker', 'Redis', 'Android', 'Linux', 'Nginx', 'Impresora térmica POS'
+      'Docker', 'Redis', 'Android', 'Linux', 'Nginx', 'ESP32', 'OpenAPI', 'Impresora térmica POS'
     ],
     role: 'Fullstack · Diseño de arquitectura',
     desc: `
@@ -20,14 +20,14 @@ export const projects: Array<Project> = [
       incluso sin internet.
     `,
     solution: [
-      'Backend en Go + Fiber con arquitectura limpia y middlewares reutilizables',
+      'Inventariou (backend) en Go + Fiber: arquitectura limpia, JWT, roles, verificación por correo y contrato OpenAPI',
       'PostgreSQL con Row Level Security (RLS) para aislar los datos de cada cliente',
-      'App Android con Ionic + Capacitor, offline-first, con impresora térmica por Bluetooth',
+      'Mini Tienda (app POS) con Ionic + Capacitor, offline-first, con impresión térmica por Bluetooth y firmware propio en ESP32',
       'Dashboards en Angular con Signals Stores y módulos de carga diferida',
       'Despliegue con Docker Compose y Nginx, CI/CD en Bitbucket y Cloudflare al frente',
     ],
     results: [
-      'Un año en producción sin caídas, con un promedio de 200 tickets diarios',
+      'Más de un año en producción sin caídas, con un promedio de 200 tickets diarios',
       'Reportes diarios y mensuales de los productos más y menos vendidos y de su margen',
       'Operación sin conexión, con sincronización automática al volver la red',
       'Datos aislados por cliente con RLS en PostgreSQL',
@@ -113,8 +113,43 @@ export const projects: Array<Project> = [
     media: [
       'projects/telegram-bot/demo.mp4',
     ],
-    links: {},
+    links: { repo: 'https://github.com/brandoncvdev/inventory-bot-telegram' },
     status: 'MVP funcional',
+  },
+  {
+    name: 'Gestor multi-tenant de bots de WhatsApp',
+    tagline: 'Un solo backend que enruta cada número de WhatsApp al bot de su cliente',
+    stack: ['Go', 'PostgreSQL', 'React', 'TanStack', 'WhatsApp Cloud API', 'OpenAPI'],
+    role: 'Autor · Fullstack Developer',
+    desc: `
+      Plataforma sobre WhatsApp Cloud API (Meta) que recibe los mensajes de varios números
+      y los enruta al bot de cada cliente, con un panel para administrarlos.
+    `,
+    solution: [
+      'Enrutamiento de mensajes por número de teléfono hacia el bot de cada cliente',
+      'Tokens de acceso de Meta cifrados en la base de datos',
+      'Traspaso de la conversación a una persona, con aviso por correo',
+      'Contrato OpenAPI con tipos generados para el frontend en React + TanStack',
+      'Panel de administración de clientes, números y bots',
+    ],
+    media: [],
+    links: {},
+  },
+  {
+    name: 'Servidor MCP para diseño de UI',
+    tagline: 'Conecta asistentes de IA con un modelo especializado en diseño de interfaces',
+    stack: ['Node.js', 'Model Context Protocol'],
+    role: 'Autor',
+    desc: `
+      Servidor de código abierto que implementa el Model Context Protocol (MCP) para que
+      asistentes de IA puedan consultar a un modelo especializado en diseño de interfaces.
+    `,
+    solution: [
+      'Implementación del protocolo MCP sobre Node.js',
+    ],
+    media: [],
+    links: {},
+    status: 'Código abierto',
   },
   {
     name: 'hawico · Inventario de hardware en Windows',

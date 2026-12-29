@@ -18,7 +18,7 @@ export const homeHTML = `
       </h2>
 
       <p class="portfolio-home__stack">
-        Angular · TypeScript · Go · NestJS · PostgreSQL · Flutter · Docker
+        Angular · React · TypeScript · Go · Node.js · PostgreSQL · Docker
       </p>
 
       <p class="portfolio-home__bio">
@@ -30,8 +30,8 @@ export const homeHTML = `
       <a
         id="cv"
         class="btn-transparent"
-        href="curriculum_2025.pdf"
-        download="cv.pdf"
+        href="cv-brandon-castillo.pdf"
+        download="CV_Brandon_Castillo.pdf"
         data-tip="Descargar CV"
         data-label="Descargar CV"
         data-toast="Descargando CV..."
