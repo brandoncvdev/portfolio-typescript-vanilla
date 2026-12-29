@@ -31,9 +31,10 @@
   grid-template-columns: 1fr;
   gap: var(--space-md);
   align-items: start;
+  /* Abajo se reserva el alto del dock para que el contenido nunca quede debajo */
   padding: clamp(var(--space-lg), 5vw, var(--space-2xl))
            clamp(var(--space-lg), 5vw, var(--space-2xl))
-           calc(clamp(var(--space-lg), 5vw, var(--space-2xl)) + 20px);
+           var(--dock-clearance);
   overflow-y: auto;
   scroll-behavior: smooth;
   -webkit-overflow-scrolling: touch;
@@ -54,6 +55,6 @@
 /* --- Mobile --- */
 @media (max-width: 768px) {
   .slide {
-    padding-bottom: calc(72px + var(--space-xl));
+    padding-bottom: var(--dock-clearance);
   }
 }

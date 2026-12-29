@@ -9,7 +9,8 @@
   justify-content: center;
   text-align: center;
   gap: var(--space-lg);
-  padding: var(--space-2xl) var(--space-md);
+  /* Abajo deja libre el dock: en pantallas bajas el contenido desborda y el padding del slide no aplica */
+  padding: var(--space-2xl) var(--space-md) var(--dock-clearance);
   min-height: 100%;
 }
 

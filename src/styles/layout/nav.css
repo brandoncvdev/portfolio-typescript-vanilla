@@ -50,7 +50,7 @@
   margin: 0;
   padding: 0;
   gap: var(--space-sm);
-  height: 60px;
+  height: var(--dock-height);
 }
 
 /* --- Links generales --- */

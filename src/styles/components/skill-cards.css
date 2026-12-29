@@ -199,7 +199,7 @@
   /* En móvil los controles van abajo y en fila, para no tapar la burbuja */
   #skills-controls {
     top: auto;
-    bottom: var(--space-sm);
+    bottom: var(--dock-clearance);
     right: var(--space-sm);
     flex-direction: row;
   }

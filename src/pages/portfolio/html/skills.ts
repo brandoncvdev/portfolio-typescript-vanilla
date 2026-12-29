@@ -47,6 +47,8 @@ export const skillsHTML = `
             <li>Modelado relacional escalable</li>
             <li>Consultas optimizadas · vistas</li>
             <li>Redis (cache · rate limit · storage temporal)</li>
+            <li>Serverless con Cloudflare Workers · Webhooks</li>
+            <li>Diseño de sistemas: multi-tenant, offline-first, sincronización</li>
           </ul>
         </div>
 
@@ -66,6 +68,8 @@ export const skillsHTML = `
           <ul>
             <li>Retool (paneles internos)</li>
             <li>n8n (automatización y flujos)</li>
+            <li>Bots de Telegram como interfaz operativa</li>
+            <li>PowerShell · WMI/CIM · Pester (herramientas de TI)</li>
             <li>Integración por Webhooks</li>
             <li>Automatización de tareas repetitivas</li>
             <li>Productividad operativa</li>
@@ -85,6 +89,7 @@ export const skillsHTML = `
         </div>
         <div class="bubble mobile" data-skill="mobile">
           <ul>
+            <li>Apps nativas con Flutter (Bluetooth nativo, GPS)</li>
             <li>Apps híbridas con Ionic + Angular</li>
             <li>Capacitor Plugins (cámara, archivos, sensores, BLE/Serial)</li>
             <li>Builds Android (firmas, keystore, splash/screens, optimización)</li>
@@ -98,14 +103,13 @@ export const skillsHTML = `
   
       <div class="bubble ia" data-skill="ai-llms">
         <ul>
-          <li>Diseño y optimización de prompts (Prompt Engineering)</li>
-          <li>Integración práctica de LLMs en el flujo de desarrollo</li>
-          <li>Generación asistida de código (estructuras, tests, documentación)</li>
-          <li>Refactorización guiada con IA</li>
-          <li>Uso de IA para debugging, logs y análisis técnico</li>
-          <li>Diseño de pipelines acelerados con AI copilots</li>
-          <li>Documentación automatizada y generación de artefactos (PDF, UML, queries SQL, etc.)</li>
-          <li>Evaluación y mejora de calidad de entregables con LLMs</li>
+          <li>Modelos locales: Llama (Meta) con Ollama en entornos propios</li>
+          <li>IA privada, sin enviar datos a servicios externos</li>
+          <li>IA como acelerador diario: código, tests y documentación</li>
+          <li>Agentes de código con revisión humana de cada cambio</li>
+          <li>Debugging y análisis de logs asistidos por IA</li>
+          <li>Diseño de prompts y contexto para resultados consistentes</li>
+          <li>Aprendizaje acelerado de tecnologías nuevas con IA</li>
         </ul>
       </div>
     </div>

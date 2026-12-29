@@ -58,6 +58,11 @@
   --space-3xl:  4rem;      /* 64px */
   --space-4xl:  6rem;      /* 96px */
 
+  /* --- Dock de navegación del portfolio (fijo abajo) --- */
+  --dock-height:    60px;
+  /* Espacio que el contenido debe dejar libre abajo: separación + dock + aire */
+  --dock-clearance: calc(var(--space-lg) + var(--dock-height) + var(--space-lg));
+
   /* --- Radios (en :root, .dark) --- */
   --radius-sm:   0.25rem;
   --radius-md:   0.5rem;

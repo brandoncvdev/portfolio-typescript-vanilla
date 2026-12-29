@@ -8,7 +8,7 @@ export const projects: Array<Project> = [
       'Angular', 'Ionic', 'Go', 'Fiber', 'Postgres', 
       'Docker', 'Redis', 'Android', 'Linux', 'Nginx', 'Impresora térmica POS'
     ],
-    role: 'Fullstack Developer',
+    role: 'Fullstack · Diseño de arquitectura',
     desc: `
       Plataforma SaaS para control de inventarios, ventas y métricas. 
       Funciona como aplicación web + app móvil Android con impresión POS, 
@@ -156,17 +156,17 @@ export const projects: Array<Project> = [
       animaciones fluidas y navegación tipo SPA.
     `,
     solution: [
-      'Router SPA con sincronización hash y ciclo de vida completo (render, mount, destroy)',
-      'Sistema de reactividad propio: estado → DOM sin librerías externas',
-      'Componente base extensible con gestión interna de eventos y hooks',
+      'Router SPA con modo history o hash, guards y ciclo de vida (enter, leave, destroy)',
+      'Componente base con separación estricta: render() solo HTML, onMount() lógica y eventos',
+      'Sanitización de HTML integrada: elimina scripts, iframes y handlers inline',
       'Integración fluida con Embla, Motion One y módulos externos sin coupling',
       'Build system con Vite + alias para imports de estilo framework real',
       'Modularización profesional: html-templates, nav manager, skills manager, etc.',
     ],
     results: [
-      'Código limpio, auditado y documentado para evaluación profesional',
+      'Core sin dependencias externas, publicado como paquete reutilizable',
       'Arquitectura desacoplada entre UI, router y lógica interna',
-      'Renderizado reactivo sin uso de frameworks (0 dependencias)',
+      'Transiciones entre rutas animadas con la Web Animations API',
       'Base estable que facilita el mantenimiento del portafolio completo',
     ],
     media: [],
@@ -205,7 +205,7 @@ export const projects: Array<Project> = [
       'projects/xerpa/2.jpg',
       'projects/xerpa/3.jpg',
     ],
-    links: { live: 'https://www.linkedin.com/company/getxerpa/posts/?feedView=all', repo: 'https://www.linkedin.com/company/getxerpa/posts/?feedView=all' },
+    links: { live: 'https://www.linkedin.com/company/getxerpa/posts/?feedView=all' },
     status: 'Proyecto implementado',
   },
 

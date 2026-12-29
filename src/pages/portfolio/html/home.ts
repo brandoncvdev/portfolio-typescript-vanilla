@@ -14,15 +14,15 @@ export const homeHTML = `
       </h1>
 
       <h2 class="portfolio-home__role">
-        Desarrollador JavaScript especializado en interfaces fluidas.
+        Desarrollador Full Stack, con la mira en la arquitectura de software.
       </h2>
 
       <p class="portfolio-home__stack">
-        Angular (v6 a v20) · Signals · NgRx · RxJS · TypeScript · Ionic · Go · NestJS · Postgres · Docker
+        Angular · TypeScript · Go · NestJS · PostgreSQL · Flutter · Docker
       </p>
 
       <p class="portfolio-home__bio">
-        Fullstack con enfoque de UI Engineer, construyendo sistemas productivos end-to-end
+        Más de seis años haciendo software que la gente usa todos los días, del frontend al servidor.
       </p>
     </div>
 
