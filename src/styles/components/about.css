@@ -1,4 +1,104 @@
-.about-me-resume {
-  padding: 10px 30px;
-  text-align: center;
+/* =========================================
+   ABOUT — Sección "Sobre mí" del portfolio
+   ========================================= */
+
+.about {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xl);
+  max-width: 720px;
+  margin-inline: auto;
+  width: 100%;
+}
+
+/* --- Header --- */
+.about__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.about__badge {
+  display: inline-block;
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-secondary);
+  background: var(--color-secondary-glow);
+  border: 1px solid var(--color-secondary);
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-full);
+  width: fit-content;
+}
+
+.about__title {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  margin: 0;
+  line-height: var(--line-height-tight);
+}
+
+/* --- Body --- */
+.about__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.about__body p {
+  font-size: var(--font-size-base);
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-relaxed);
+  margin: 0;
+}
+
+.about__body strong {
+  color: var(--color-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* --- Stats --- */
+.about__stats {
+  display: flex;
+  gap: var(--space-lg);
+  flex-wrap: wrap;
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--color-border);
+}
+
+.about__stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.about__stat-value {
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primary);
+  font-family: var(--font-family-mono);
+  line-height: 1;
+}
+
+.about__stat-label {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+/* --- Mobile --- */
+@media (max-width: 768px) {
+  .about__title {
+    font-size: var(--font-size-xl);
+  }
+
+  .about__stats {
+    gap: var(--space-xl);
+  }
+
+  .about__stat-value {
+    font-size: var(--font-size-2xl);
+  }
 }

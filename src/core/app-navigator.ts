@@ -1,6 +1,4 @@
 import { Router } from 'mapachito';
-import { googleAuthService } from './services/google-auth.service';
-import { routeGuard } from './guard/portfolio';
 
 export class AppNavigator {
   private router: Router;
@@ -13,15 +11,15 @@ export class AppNavigator {
       onRouteChange: (path) => this.onRouteChange(path),
     });
 
-    googleAuthService.handleGoogleCallback();
+    // googleAuthService.handleGoogleCallback();
 
-    this.router.setBeforeEach(async (path) => {
-      if (path === "portfolio") {
-        return await routeGuard.guardPortfolio();
-      }
+    // this.router.setBeforeEach(async (path) => {
+    //   if (path === "portfolio") {
+    //     return await routeGuard.guardPortfolio();
+    //   }
 
-      return true;
-    });
+    //   return true;
+    // });
 
 
     this.router.start();

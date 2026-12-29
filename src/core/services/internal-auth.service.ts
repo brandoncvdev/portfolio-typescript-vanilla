@@ -27,7 +27,6 @@ class InternalAuthService {
 
       const data = await res.json();
       this.token = data.token;
-      console.log("🔐 Internal token obtenido");
     } catch (err) {
       console.warn("⚠️ Internal login failed:", err);
     }

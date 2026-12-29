@@ -1,41 +1,39 @@
-export const projects = [
+import { Project } from "./projects";
+
+export const projects: Array<Project> = [
   {
-    name: 'Mini Tienda (SaaS multi-tenant)',
-    tagline: 'Plataforma offline-first con métricas, roles avanzados y app móvil POS',
+    name: 'Mini Tienda · Inventariou (SaaS multi-tenant)',
+    tagline: 'POS en producción: unos 200 tickets al día y más de un año sin caídas',
     stack: [
       'Angular', 'Ionic', 'Go', 'Fiber', 'Postgres', 
-      'Docker', 'Redis', 'Android', 'Linux', 'Nginx', 'Impresora termica POS'
+      'Docker', 'Redis', 'Android', 'Linux', 'Nginx', 'ESP32', 'OpenAPI', 'Impresora térmica POS'
     ],
-    role: 'Fullstack Developer',
+    role: 'Fullstack · Diseño de arquitectura',
     desc: `
       Plataforma SaaS para control de inventarios, ventas y métricas. 
       Funciona como aplicación web + app móvil Android con impresión POS, 
       sincronización offline/online y multicliente con RLS.
     `,
     context: `
-      Negocios sin infraestructura técnica (tiendas, papelerías, ferreterías) 
-      necesitaban un sistema rápido, móvil y capaz de funcionar sin internet.
-      También requerían reportes, métricas, tickets impresos y cuentas multiusuario.
+      Tres negocios minoristas sin sistema (carnicería, abarrotes y comida rápida)
+      necesitaban controlar ingresos y egresos desde un equipo compacto,
+      incluso sin internet.
     `,
     solution: [
-      'Backend en Go + Fiber con arquitectura limpia, servicios y middlewares reutilizables',
-      'PostgreSQL con Row Level Security (RLS) para aislamiento por tenant',
-      'App móvil Android con Ionic + Capacitor, offline-first usando LocalForage',
-      'Integración con impresoras térmicas POS por Bluetooth en Android',
-      'Dashboards interactivos con Angular + Signals Stores + Lazy Modules',
-      'Sincronización de datos con colas de tareas, retry y merge local → servidor',
-      'Despliegue en VPS (IONOS) con Docker Compose, Postgres, Redis y Nginx',
-      'Pipeline CI/CD con Bitbucket para build & deploy automáticos',
-      'Cloudflare para DNS, SSL, caching y protección',
+      'Inventariou (backend) en Go + Fiber: arquitectura limpia, JWT, roles, verificación por correo y contrato OpenAPI',
+      'PostgreSQL con Row Level Security (RLS) para aislar los datos de cada cliente',
+      'Mini Tienda (app POS) con Ionic + Capacitor, offline-first, con impresión térmica por Bluetooth y firmware propio en ESP32',
+      'Dashboards en Angular con Signals Stores y módulos de carga diferida',
+      'Despliegue con Docker Compose y Nginx, CI/CD en Bitbucket y Cloudflare al frente',
     ],
     results: [
-      'Soporte real multi-tenant con aislamiento seguro por RLS',
-      'Aplicación móvil operativa sin conexión (offline-first)',
-      'Impresión profesional de tickets vía Bluetooth',
-      'Cargas 40% más rápidas con caching y SQL optimizado',
-      'Reducción del tiempo de operación del negocio gracias a flujos optimizados',
+      'Más de un año en producción sin caídas, con un promedio de 200 tickets diarios',
+      'Reportes diarios y mensuales de los productos más y menos vendidos y de su margen',
+      'Operación sin conexión, con sincronización automática al volver la red',
+      'Datos aislados por cliente con RLS en PostgreSQL',
     ],
     media: [
+      'projects/mini-tienda/demo.mp4',
       'projects/mini-tienda/1.jpg',
       'projects/mini-tienda/2.jpg',
       'projects/mini-tienda/3.jpg',
@@ -48,34 +46,39 @@ export const projects = [
       // live: 'https://inventariou.mapachedev.com',
       // repo: 'https://bitbucket.org/mapachedev/inventariou',
     },
-    status: 'Desarrollo activo',
+    status: 'En producción · desarrollo activo',
   },
   {
-    name: 'OBD-II Fiesta App',
-    tagline: 'Monitor automotriz en tiempo real vía BLE (ELM327)',
-    stack: ['Ionic', 'Capacitor', 'BLE/Serial', 'ApexCharts', 'Android'],
-    role: 'Frontend/Mobile Developer',
+    name: 'OBD2 Flutter',
+    tagline: 'Diagnóstico automotriz que se conecta solo en 3 a 5 segundos',
+    stack: ['Flutter', 'Bluetooth nativo', 'ELM327 · OBD-II', 'GPS', 'Android'],
+    role: 'Autor · Mobile Developer',
     desc: `
-      Aplicación móvil que se conecta a un módulo ELM327 vía Bluetooth 
-      para leer métricas del vehículo en tiempo real con dashboards animados.
+      App móvil que se conecta sola al módulo ELM327 del auto por Bluetooth
+      y muestra en vivo lo más útil para el día a día: temperatura y ajuste
+      de combustible por banco, además de consumo, códigos y navegación.
     `,
     context: `
-      Proyecto personal orientado a telemetría automotriz para un Ford Fiesta 2003. 
-      La meta era crear un ecosistema de diagnóstico, gráficas y monitoreo continuo.
+      Proyecto personal para un Ford Fiesta 2003. Los escáneres comunes solo
+      leen el set de códigos que traen guardado, lo que limita el diagnóstico.
+      La meta era hablar directo con la computadora del auto y monitorear el
+      consumo de gasolina sin depender de un taller.
     `,
     solution: [
-      'Conexión BLE estable usando Capacitor + plugin BLE',
-      'Parsing de comandos OBD-II (modo, PID, payload)',
-      'Dashboards en tiempo real con ApexCharts y animaciones fluidas',
-      'Manejo de reconexión automática y latencia baja',
-      'UI estilo cluster automotriz con indicadores dinámicos',
+      'Migración de Ionic a Flutter: el plugin Bluetooth de Capacitor era básico y la conexión pesada de gestionar',
+      'Integración nativa de Bluetooth: al subir al auto y encender el Bluetooth, la app se conecta sola',
+      'Pantalla inicial con temperatura del motor y ajuste de combustible de los bancos 1 y 2',
+      'Registro de cargas de gasolina y kilómetros recorridos para comparar lo cargado contra lo consumido',
+      'Consola de códigos que se comunica directo con la ECU, sin limitarse a los códigos de un escáner',
+      'Navegación con GPS hacia un destino, con ruta estimada',
     ],
     results: [
-      'Lecturas estables a 1Hz sin cortes',
-      'Interfaz fluida con animaciones tipo gauge automotriz',
-      'Base lista para logging, gráficas históricas y exportación',
+      'Conexión automática en 3 a 5 segundos, sin que el usuario haga nada',
+      'Lectura directa de la ECU, sin depender del catálogo de un escáner',
+      'Validada en uso diario: ayudó a detectar una falla en las bujías',
     ],
     media: [
+      'projects/obd-2/demo.mp4',
       'projects/obd-2/1.jpg',
       'projects/obd-2/2.jpg',
       'projects/obd-2/3.jpg',
@@ -84,7 +87,79 @@ export const projects = [
       'projects/obd-2/6.jpg',
     ],
     links: { live: '', repo: '' },
+    status: 'En uso diario · en evolución',
+  },
+  {
+    name: 'Bot de inventario en Telegram',
+    tagline: 'Consultar y editar un inventario desde el chat, sin abrir otra app',
+    stack: ['TypeScript', 'Cloudflare Workers', 'Telegram Bot API', 'Google Sheets API', 'Webhooks'],
+    role: 'Autor · Backend Developer',
+    desc: `
+      Bot de Telegram que sirve como interfaz para un inventario guardado en Google Sheets:
+      consultas, reportes y edición con permisos, corriendo sin servidor en Cloudflare Workers.
+    `,
+    context: `
+      Se necesitaba consultar y actualizar un inventario de uso diario desde el teléfono,
+      con bajo costo y poca fricción, y sin que cualquier persona pudiera modificar los datos.
+    `,
+    solution: [
+      'Webhook en Cloudflare Workers con TypeScript, sin servidor que mantener',
+      'Google Sheets como base de datos, leída y escrita con su API',
+      'Menús con botones para filtrar reportes por estado y paginar resultados',
+      'Búsqueda de equipos por dirección IP, último octeto o número de control',
+      'Edición por campo o por registro completo, solo para usuarios autorizados',
+      'Exportación de reportes a CSV desde el mismo chat',
+    ],
+    media: [
+      'projects/telegram-bot/demo.mp4',
+    ],
+    links: { repo: 'https://github.com/brandoncvdev/inventory-bot-telegram' },
     status: 'MVP funcional',
+  },
+  {
+    name: 'Gestor multi-tenant de bots de WhatsApp',
+    tagline: 'Un solo backend que enruta cada número de WhatsApp al bot de su cliente',
+    stack: ['Go', 'PostgreSQL', 'React', 'TanStack', 'WhatsApp Cloud API', 'OpenAPI'],
+    role: 'Autor · Fullstack Developer',
+    desc: `
+      Plataforma sobre WhatsApp Cloud API (Meta) que recibe los mensajes de varios números
+      y los enruta al bot de cada cliente, con un panel para administrarlos.
+    `,
+    solution: [
+      'Enrutamiento de mensajes por número de teléfono hacia el bot de cada cliente',
+      'Tokens de acceso de Meta cifrados en la base de datos',
+      'Traspaso de la conversación a una persona, con aviso por correo',
+      'Contrato OpenAPI con tipos generados para el frontend en React + TanStack',
+      'Panel de administración de clientes, números y bots',
+    ],
+    media: [],
+    links: {},
+  },
+  {
+    name: 'hawico · Inventario de hardware en Windows',
+    tagline: 'Levantar el inventario de cada equipo con un doble clic y consolidarlo en un solo Excel',
+    stack: ['PowerShell 5.1', 'WMI / CIM', 'Pester', 'ImportExcel', 'JSON', 'HTML'],
+    role: 'Autor · Desarrollo de herramientas internas',
+    desc: `
+      Recolector portátil que corre desde una USB en equipos con Windows 10 y 11, junta el
+      hardware, la red, la seguridad y la salud de cada máquina, y genera un reporte por equipo
+      más un libro de Excel consolidado para toda la organización.
+    `,
+    context: `
+      Hacía falta inventariar muchos equipos de distintas áreas sin instalar nada en ellos y
+      entregar los datos en el formato de Excel que ya usaba la organización, evitando la captura a mano.
+    `,
+    solution: [
+      'Lanzadores .cmd que piden permisos de administrador y no cierran la ventana si algo falla',
+      'Inventario rápido o completo: CPU, RAM, discos, red, TPM, Secure Boot, BitLocker y periféricos',
+      'Salud de discos con datos SMART y hallazgos con recomendación',
+      'Reporte HTML y JSON por equipo, y un Excel consolidado con el formato institucional',
+      'Menú de administración que importa registros, detecta equipos repetidos y marca lo que hay que revisar',
+      'Catálogo de áreas configurable por organización y pruebas automatizadas con Pester',
+    ],
+    media: [],
+    links: { repo: 'https://github.com/brandoncvdev/hawico' },
+    status: 'Probado en equipos reales',
   },
 
   {
@@ -100,17 +175,17 @@ export const projects = [
       animaciones fluidas y navegación tipo SPA.
     `,
     solution: [
-      'Router SPA con sincronización hash y ciclo de vida completo (render, mount, destroy)',
-      'Sistema de reactividad propio: estado → DOM sin librerías externas',
-      'Componente base extensible con gestión interna de eventos y hooks',
+      'Router SPA con modo history o hash, guards y ciclo de vida (enter, leave, destroy)',
+      'Componente base con separación estricta: render() solo HTML, onMount() lógica y eventos',
+      'Sanitización de HTML integrada: elimina scripts, iframes y handlers inline',
       'Integración fluida con Embla, Motion One y módulos externos sin coupling',
       'Build system con Vite + alias para imports de estilo framework real',
       'Modularización profesional: html-templates, nav manager, skills manager, etc.',
     ],
     results: [
-      'Código limpio, auditado y documentado para evaluación profesional',
+      'Core sin dependencias externas, publicado como paquete reutilizable',
       'Arquitectura desacoplada entre UI, router y lógica interna',
-      'Renderizado reactivo sin uso de frameworks (0 dependencias)',
+      'Transiciones entre rutas animadas con la Web Animations API',
       'Base estable que facilita el mantenimiento del portafolio completo',
     ],
     media: [],
@@ -149,7 +224,7 @@ export const projects = [
       'projects/xerpa/2.jpg',
       'projects/xerpa/3.jpg',
     ],
-    links: { live: 'https://www.linkedin.com/company/getxerpa/posts/?feedView=all', repo: 'https://www.linkedin.com/company/getxerpa/posts/?feedView=all' },
+    links: { live: 'https://www.linkedin.com/company/getxerpa/posts/?feedView=all' },
     status: 'Proyecto implementado',
   },
 

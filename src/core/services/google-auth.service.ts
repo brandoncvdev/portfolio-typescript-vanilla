@@ -6,7 +6,6 @@ export class GoogleAuthService {
   handleGoogleCallback() {
     const url = new URL(window.location.href);
     const token = url.searchParams.get("token");
-    console.log('founded token: ', token);
     
     if (token) {
       authService.setUserToken(token);

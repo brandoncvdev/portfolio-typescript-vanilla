@@ -1,35 +1,57 @@
 export const aboutHTML = `
 <section class="slide" id="portfolio-intro" aria-label="Sobre mí">
-  <div class="about-me-resume">
-    <h2>Sobre mí</h2>
+  <div class="about">
 
-    <p>
-      Soy un desarrollador JavaScript integral, especializado en frontend avanzado y con una curiosidad constante por backend, infraestructura y diseño de sistemas.
-      Me motiva crear interfaces fluidas, intuitivas y técnicamente sólidas.
-    </p>
+    <header class="about__header">
+      <span class="about__badge">Sobre mí</span>
+      <h2 class="about__title">Desarrollador Full Stack · Arquitectura de software</h2>
+    </header>
 
-    <p>
-      A lo largo de más de cinco años he trabajado en proyectos reales utilizados por equipos internos y grupos de usuarios en entornos productivos y pilotos controlados.
-      Desde pilotos bancarios con animaciones reactivas en Angular hasta plataformas SaaS multi-tenant con sincronización offline y despliegues Docker sobre VPS.
-    </p>
+    <div class="about__body">
+      <p>
+        Desarrollador Full Stack con más de seis años de experiencia. En el frontend trabajo con
+        Angular (Signals, NgRx, RxJS) y React (TanStack); en el backend con Go (Fiber) y Node.js,
+        sobre PostgreSQL; y despliego con Docker, Nginx, Cloudflare y pipelines de CI/CD.
+      </p>
+      <p>
+        He diseñado sistemas multi-tenant con aislamiento por Row Level Security en PostgreSQL,
+        apps offline-first que sincronizan con el servidor al recuperar la conexión, APIs
+        documentadas con contratos OpenAPI y tipos generados para el frontend, y motores de rutas
+        en Python con OR-Tools y PostGIS.
+      </p>
+      <p>
+        En móvil uso Ionic con Capacitor, y Flutter cuando el proyecto necesita acceso nativo al
+        hardware, como Bluetooth o GPS, e integro dispositivos con firmware propio en ESP32.
+        También he construido servicios serverless en Cloudflare Workers y bots sobre las APIs
+        de Telegram y WhatsApp.
+      </p>
+      <p>
+        Desarrollo con agentes de IA (Claude Code, Codex) en un flujo guiado por especificaciones:
+        especificación, implementación y revisión. Conecto los agentes a documentación actualizada con servidores
+        MCP (Context7, Angular CLI) y he desplegado
+        modelos Llama con Ollama en infraestructura propia, sin depender de APIs externas.
+      </p>
+      <p>
+        Mi foco actual es la <strong>arquitectura de software</strong>: definir patrones, separar
+        responsabilidades y tomar decisiones técnicas que permitan mantener y escalar los sistemas a largo plazo.
+      </p>
+    </div>
 
-    <p>
-      Mi fortaleza está en combinar creatividad visual con rigor técnico: disfruto diseñar y desarrollar componentes UI que resuelven problemas complejos
-      — dashboards dinámicos, métricas en tiempo real, carouseles avanzados o experiencias tipo historias —
-      siempre manteniendo código limpio, modular y escalable.
-    </p>
+    <div class="about__stats">
+      <div class="about__stat">
+        <span class="about__stat-value">6+</span>
+        <span class="about__stat-label">años de experiencia</span>
+      </div>
+      <div class="about__stat">
+        <span class="about__stat-value">10+</span>
+        <span class="about__stat-label">proyectos en producción</span>
+      </div>
+      <div class="about__stat">
+        <span class="about__stat-value">E2E</span>
+        <span class="about__stat-label">del diseño al despliegue</span>
+      </div>
+    </div>
 
-    <p>
-      En paralelo, he profundizado en backend con Go, Express y NestJS, además de entornos DevOps con Docker, Nginx, Postgres, pipelines CI/CD y administración de servidores.
-      Esto me ha permitido comprender el ciclo completo de una aplicación y tomar mejores decisiones técnicas.
-    </p>
-
-    <p>
-      Mi objetivo actual es evolucionar hacia un rol de <strong>arquitectura de software</strong>:
-      diseñar soluciones, definir patrones, liderar decisiones técnicas y asegurar que los sistemas sean robustos, mantenibles y orientados a producto.
-    </p>
   </div>
-
-  
 </section>
 `;
